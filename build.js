@@ -178,10 +178,10 @@ const installerHtml = `<!DOCTYPE html>
     </div>
     <div class="content">
       <div class="drag-box">
-        <a class="bookmarklet-btn" href="${escapeHtmlAttr(autoLoaderUri)}">&#128196; FILL</a>
+        <a class="bookmarklet-btn" href="${escapeHtmlAttr(offlineBookmarkletUri)}">&#128196; FILL</a>
         <div class="hint">
           <b>Drag this blue button up to your browser's Bookmarks Bar — once!</b><br />
-          Auto-updates to the latest version (<b>v${VERSION}</b>) on every click &amp; syncs across Chrome on Mac &amp; Windows.<br />
+          CSP-safe build (<b>v${VERSION}</b>) — works directly on strict-security pages like AWS QuickSuite / Verdex.<br />
           (Show Bookmarks Bar: <code>Cmd + Shift + B</code> on Mac · <code>Ctrl + Shift + B</code> on Windows)
         </div>
       </div>

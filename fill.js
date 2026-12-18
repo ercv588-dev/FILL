@@ -16,7 +16,7 @@
 (function () {
   'use strict';
 
-  const VERSION = '1.0.0';
+  const VERSION = '1.0.4';
   const LIVE_HOST = 'https://ercv588-dev.github.io/FILL';
   const LIVE_SCRIPT_URL = `${LIVE_HOST}/fill.js`;
   const LIVE_VERSION_URL = `${LIVE_HOST}/version.json`;
@@ -955,70 +955,47 @@
   ].join(';');
 
   panel.innerHTML = `
-    <style>
-      #${PANEL_ID} *{box-sizing:border-box;}
-      #${PANEL_ID} button{transition:background 0.15s,opacity 0.15s;font-family:inherit;cursor:pointer;}
-      #${PANEL_ID} button:not(:disabled):hover{filter:brightness(0.96);}
-      #${PANEL_ID} button:disabled{opacity:0.5;cursor:not-allowed;}
-      #${PANEL_ID} .hdr{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#f8fafc;cursor:move;user-select:none;}
-      #${PANEL_ID} .hdr-left{display:flex;align-items:center;gap:8px;}
-      #${PANEL_ID} .badge{background:#2563eb;color:#fff;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;}
-      #${PANEL_ID} .hdr-btns{display:flex;gap:5px;}
-      #${PANEL_ID} .icon-btn{background:rgba(255,255,255,0.12);border:none;color:#f8fafc;border-radius:6px;width:24px;height:24px;font-size:12px;display:flex;align-items:center;justify-content:center;}
-      #${PANEL_ID} .body{padding:12px 14px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;}
-      #${PANEL_ID} .row{display:flex;align-items:center;gap:8px;}
-      #${PANEL_ID} select{width:100%;padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;color:#0f172a;font-weight:600;font-size:12.5px;}
-      #${PANEL_ID} .dropzone{border:1.5px dashed #94a3b8;background:#f8fafc;border-radius:10px;padding:12px;text-align:center;color:#475569;cursor:pointer;}
-      #${PANEL_ID} .dropzone.drag{border-color:#2563eb;background:#eff6ff;color:#1d4ed8;}
-      #${PANEL_ID} .pill{font-size:11px;padding:3px 8px;border-radius:6px;background:#f1f5f9;color:#334155;border:1px solid #e2e8f0;}
-      #${PANEL_ID} .primary{background:linear-gradient(180deg,#2563eb 0%,#1d4ed8 100%);color:#fff;border:none;border-radius:8px;padding:9px 14px;font-weight:700;font-size:12.5px;flex:1;}
-      #${PANEL_ID} .secondary{background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1;border-radius:8px;padding:7px 10px;font-weight:600;font-size:11.5px;}
-      #${PANEL_ID} .danger{background:#fee2e2;color:#b91c1c;border:1px solid #fecaca;border-radius:8px;padding:9px 12px;font-weight:700;font-size:12px;}
-      #${PANEL_ID} .prog-wrap{height:6px;background:#e2e8f0;border-radius:999px;overflow:hidden;}
-      #${PANEL_ID} .prog-bar{height:100%;width:0%;background:#2563eb;transition:width 0.2s;}
-      #${PANEL_ID} .log{background:#0f172a;color:#e2e8f0;border-radius:8px;padding:8px 10px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;height:130px;overflow-y:auto;line-height:1.45;}
-      #${PANEL_ID} .log-ok{color:#4ade80;}
-      #${PANEL_ID} .log-warn{color:#fbbf24;}
-      #${PANEL_ID} .log-err{color:#f87171;}
-      #${PANEL_ID} .log-info{color:#93c5fd;}
-    </style>
-    <div class="hdr" id="fill-hdr" title="Drag to move · Double-click to minimize/restore">
-      <div class="hdr-left">
+    <div id="fill-hdr" title="Drag to move · Double-click to minimize/restore" style="display:flex;align-items:center;justify-content:space-between;padding:11px 14px;background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#f8fafc;cursor:move;user-select:none;">
+      <div style="display:flex;align-items:center;gap:8px;">
         <span style="font-size:15px;">&#128196;</span>
         <b style="font-size:14px;letter-spacing:0.4px;">FILL</b>
-        <span class="badge">v${VERSION}</span>
+        <span style="background:#2563eb;color:#fff;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;">v${VERSION}</span>
       </div>
-      <div class="hdr-btns">
-        <button class="icon-btn" id="fill-update" title="Check for updates">&#8635;</button>
-        <button class="icon-btn" id="fill-min" title="Minimize / Restore">&minus;</button>
-        <button class="icon-btn" id="fill-close" title="Close">&times;</button>
+      <div style="display:flex;gap:5px;">
+        <button id="fill-update" title="Check for updates" style="background:rgba(255,255,255,0.14);border:none;color:#f8fafc;border-radius:6px;width:24px;height:24px;font-size:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;">&#8635;</button>
+        <button id="fill-min" title="Minimize / Restore" style="background:rgba(255,255,255,0.14);border:none;color:#f8fafc;border-radius:6px;width:24px;height:24px;font-size:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;">&minus;</button>
+        <button id="fill-close" title="Close" style="background:rgba(255,255,255,0.14);border:none;color:#f8fafc;border-radius:6px;width:24px;height:24px;font-size:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;">&times;</button>
       </div>
     </div>
-    <div class="body" id="fill-body">
+    <div id="fill-update-bar" style="display:none;padding:7px 14px;background:#eff6ff;border-bottom:1px solid #bfdbfe;color:#1e40af;font-size:11.5px;font-weight:600;align-items:center;justify-content:space-between;gap:8px;">
+      <span id="fill-update-msg"></span>
+      <a id="fill-update-link" href="${LIVE_HOST}/" target="_blank" rel="noopener" style="display:none;color:#1d4ed8;text-decoration:underline;white-space:nowrap;">Open Installer &nearr;</a>
+    </div>
+    <div id="fill-body" style="padding:12px 14px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;background:#ffffff;color:#0f172a;">
       <div>
         <div style="font-size:11px;font-weight:700;color:#475569;margin-bottom:4px;">TOOL SELECTOR (scroll wheel supported)</div>
-        <select id="fill-tool"></select>
+        <select id="fill-tool" style="width:100%;padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;color:#0f172a;font-weight:600;font-size:12.5px;"></select>
         <div id="fill-tool-meta" style="font-size:11px;color:#64748b;margin-top:4px;"></div>
       </div>
 
-      <div class="row" id="fill-verdex-row" style="justify-content:space-between;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:7px 10px;">
+      <div id="fill-verdex-row" style="display:flex;align-items:center;gap:8px;justify-content:space-between;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:7px 10px;">
         <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:600;color:#1e293b;">
           <input type="checkbox" id="fill-use-verdex" checked />
           Verdex (Writara) Pre-Processing
         </label>
-        <span id="fill-host-badge" class="pill"></span>
+        <span id="fill-host-badge" style="font-size:11px;padding:3px 8px;border-radius:6px;background:#f1f5f9;color:#334155;border:1px solid #e2e8f0;font-weight:600;"></span>
       </div>
 
-      <div class="row" id="fill-tpl-row" style="justify-content:space-between;">
+      <div id="fill-tpl-row" style="display:flex;align-items:center;gap:8px;justify-content:space-between;">
         <span id="fill-tpl-status" style="font-size:11px;color:#475569;">Template: Built-in Generic</span>
-        <div class="row" style="gap:5px;">
-          <button class="secondary" id="fill-tpl-load" title="Cache your local .docx/.dotx template privately in this browser">Load Template</button>
-          <button class="secondary" id="fill-tpl-clear" style="display:none;" title="Remove cached local template">Clear</button>
+        <div style="display:flex;align-items:center;gap:5px;">
+          <button id="fill-tpl-load" title="Cache your local .docx/.dotx template privately in this browser" style="background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1;border-radius:8px;padding:6px 10px;font-weight:600;font-size:11.5px;cursor:pointer;">Load Template</button>
+          <button id="fill-tpl-clear" style="display:none;background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1;border-radius:8px;padding:6px 10px;font-weight:600;font-size:11.5px;cursor:pointer;" title="Remove cached local template">Clear</button>
           <input type="file" id="fill-tpl-input" accept=".docx,.dotx" style="display:none;" />
         </div>
       </div>
 
-      <div class="dropzone" id="fill-drop">
+      <div id="fill-drop" style="border:1.5px dashed #94a3b8;background:#f8fafc;border-radius:10px;padding:12px;text-align:center;color:#475569;cursor:pointer;">
         <div style="font-weight:700;color:#0f172a;">Drop files here or click to browse</div>
         <div id="fill-drop-sub" style="font-size:11px;margin-top:2px;">Accepted: .pdf, .docx</div>
         <input type="file" id="fill-file-input" multiple style="display:none;" />
@@ -1026,14 +1003,14 @@
 
       <div id="fill-file-list" style="font-size:11.5px;color:#334155;max-height:66px;overflow-y:auto;"></div>
 
-      <div class="row">
-        <button class="primary" id="fill-run">&#9654; Run Pipeline</button>
-        <button class="danger" id="fill-stop" disabled>Stop</button>
-        <button class="secondary" id="fill-clear">Clear</button>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button id="fill-run" style="background:linear-gradient(180deg,#2563eb 0%,#1d4ed8 100%);color:#fff;border:none;border-radius:8px;padding:9px 14px;font-weight:700;font-size:12.5px;flex:1;cursor:pointer;">&#9654; Run Pipeline</button>
+        <button id="fill-stop" disabled style="background:#fee2e2;color:#b91c1c;border:1px solid #fecaca;border-radius:8px;padding:9px 12px;font-weight:700;font-size:12px;cursor:pointer;">Stop</button>
+        <button id="fill-clear" style="background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1;border-radius:8px;padding:9px 10px;font-weight:600;font-size:11.5px;cursor:pointer;">Clear</button>
       </div>
 
-      <div class="prog-wrap"><div class="prog-bar" id="fill-prog"></div></div>
-      <div class="log" id="fill-log"></div>
+      <div style="height:6px;background:#e2e8f0;border-radius:999px;overflow:hidden;"><div id="fill-prog" style="height:100%;width:0%;background:#2563eb;transition:width 0.2s;"></div></div>
+      <div id="fill-log" style="background:#0f172a;color:#e2e8f0;border-radius:8px;padding:8px 10px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;height:130px;overflow-y:auto;line-height:1.45;"></div>
     </div>
   `;
   document.body.appendChild(panel);
@@ -1069,9 +1046,10 @@
   });
 
   function log(msg, level = 'info') {
+    const colors = { ok: '#4ade80', warn: '#fbbf24', err: '#f87171', info: '#93c5fd' };
     const ts = new Date().toLocaleTimeString([], { hour12: false });
     const div = document.createElement('div');
-    div.className = `log-${level}`;
+    div.style.color = colors[level] || '#e2e8f0';
     div.textContent = `[${ts}] ${msg}`;
     elLog.appendChild(div);
     elLog.scrollTop = elLog.scrollHeight;
@@ -1213,22 +1191,38 @@
     panel.remove();
   });
 
-  // 1-click update check
+  // 1-click update check (displays banner directly below header buttons)
+  const elUpdateBar = panel.querySelector('#fill-update-bar');
+  const elUpdateMsg = panel.querySelector('#fill-update-msg');
+  const elUpdateLink = panel.querySelector('#fill-update-link');
+  function showUpdateBanner(msg, tone = 'info', showLink = false) {
+    const styles = {
+      info: { bg: '#eff6ff', border: '#bfdbfe', color: '#1e40af' },
+      ok: { bg: '#f0fdf4', border: '#bbf7d0', color: '#166534' },
+      warn: { bg: '#fffbeb', border: '#fde68a', color: '#92400e' }
+    };
+    const s = styles[tone] || styles.info;
+    elUpdateBar.style.display = 'flex';
+    elUpdateBar.style.background = s.bg;
+    elUpdateBar.style.borderBottomColor = s.border;
+    elUpdateBar.style.color = s.color;
+    elUpdateMsg.textContent = msg;
+    elUpdateLink.style.display = showLink ? 'inline' : 'none';
+  }
+
   panel.querySelector('#fill-update').addEventListener('click', async () => {
-    log('Checking for FILL updates...', 'info');
+    showUpdateBanner('Checking for FILL updates...', 'info', false);
     try {
       const res = await fetch(`${LIVE_VERSION_URL}?t=${Date.now()}`);
       const data = await res.json();
       if (data.version && data.version !== VERSION) {
-        log(`New version v${data.version} available! Reloading...`, 'ok');
-        const s = document.createElement('script');
-        s.src = `${LIVE_SCRIPT_URL}?t=${Date.now()}`;
-        document.head.appendChild(s);
+        showUpdateBanner(`Update available: v${data.version} (current: v${VERSION})`, 'ok', true);
       } else {
-        log(`FILL v${VERSION} is up to date.`, 'ok');
+        showUpdateBanner(`FILL v${VERSION} is up to date.`, 'ok', false);
+        setTimeout(() => { elUpdateBar.style.display = 'none'; }, 4000);
       }
-    } catch (e) {
-      log(`Update check failed: ${e.message}`, 'warn');
+    } catch (_) {
+      showUpdateBanner(`Current: v${VERSION} · CSP blocks live check here.`, 'warn', true);
     }
   });
 
