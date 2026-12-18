@@ -16,7 +16,7 @@
 (function () {
   'use strict';
 
-  const VERSION = '1.0.5';
+  const VERSION = '1.0.6';
   const LIVE_HOST = 'https://ercv588-dev.github.io/FILL';
   const LIVE_SCRIPT_URL = `${LIVE_HOST}/fill.js`;
   const LIVE_VERSION_URL = `${LIVE_HOST}/version.json`;
@@ -1216,7 +1216,11 @@
       const res = await fetch(`${LIVE_VERSION_URL}?t=${Date.now()}`);
       const data = await res.json();
       if (data.version && data.version !== VERSION) {
-        showUpdateBanner(`Update available: v${data.version} (current: v${VERSION})`, 'ok', true);
+        showUpdateBanner(`Updating to v${data.version}...`, 'ok', false);
+        const s = document.createElement('script');
+        s.src = `${LIVE_SCRIPT_URL}?t=${Date.now()}`;
+        s.onerror = () => showUpdateBanner(`Update available: v${data.version} (click Open Installer)`, 'ok', true);
+        document.head.appendChild(s);
       } else {
         showUpdateBanner(`FILL v${VERSION} is up to date.`, 'ok', false);
         setTimeout(() => { elUpdateBar.style.display = 'none'; }, 4000);
