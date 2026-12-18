@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Install FILL v1.0.0</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; background: #141925; color: #e2e8f0; line-height: 1.55; padding: 32px 16px; }
+  .wrap { max-width: 780px; margin: 0 auto; background: #1e2433; border: 1px solid rgba(148,163,184,0.2); border-radius: 16px; box-shadow: 0 20px 50px rgba(0,0,0,0.45); overflow: hidden; }
+  .hero { background: linear-gradient(135deg, #171c28 0%, #262f47 100%); color: #f8fafc; padding: 28px 32px; border-bottom: 1px solid rgba(148,163,184,0.16); }
+  .hero h1 { margin: 0 0 6px; font-size: 22px; }
+  .hero p { margin: 0; color: #94a3b8; font-size: 14px; }
+  .content { padding: 28px 32px; }
+  .drag-box { border: 1.5px dashed rgba(129,140,248,0.45); background: rgba(99,102,241,0.1); border-radius: 12px; padding: 24px; text-align: center; margin-bottom: 24px; }
+  .bookmarklet-btn { display: inline-block; background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff; text-decoration: none; font-weight: 700; font-size: 15px; padding: 12px 26px; border-radius: 999px; box-shadow: 0 6px 20px rgba(37,99,235,0.42); cursor: grab; }
+  .bookmarklet-btn:hover { filter: brightness(1.1); }
+  .hint { font-size: 13px; color: #cbd5e1; margin-top: 12px; }
+  h2 { font-size: 16px; margin: 22px 0 8px; color: #f8fafc; }
+  ol, ul { padding-left: 20px; margin: 6px 0 14px; font-size: 14px; color: #cbd5e1; }
+  li { margin-bottom: 6px; }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+  button.copy-btn { background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); color: #fff; border: none; border-radius: 8px; padding: 9px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  button.copy-btn.secondary { background: #2f3950; color: #e2e8f0; border: 1px solid rgba(148,163,184,0.25); }
+  .toast { display: inline-block; margin-left: 10px; font-size: 13px; color: #6ee7b7; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 12px; }
+  .card { background: #262e40; border: 1px solid rgba(148,163,184,0.16); border-radius: 10px; padding: 12px 14px; font-size: 13px; color: #cbd5e1; }
+  .card b { display: block; margin-bottom: 4px; color: #f8fafc; }
+  code { background: #171c28; color: #c7d2fe; padding: 2px 6px; border-radius: 5px; font-size: 12.5px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>&#128196; FILL <span style="font-size:12px;background:#2563eb;color:#fff;padding:3px 9px;border-radius:999px;vertical-align:middle;margin-left:6px;">v1.0.0</span></h1>
+      <p>Zero-install browser automation suite for document rework (FCN, SB, FDS, MOP, WIC) &amp; Fillable PDF Forms.</p>
+    </div>
+    <div class="content">
+      <div class="drag-box">
+        <a class="bookmarklet-btn" href="javascript:(()=%3E{const s=document.createElement('script');s.src='https://ercv588-dev.github.io/FILL/fill.js%3Ft='+Date.now();s.onerror=()=%3Ealert('FILL could not reach GitHub Pages. Use the Offline Bookmarklet in install-fill.html.');document.head.appendChild(s);})();">&#128196; FILL</a>
+        <div class="hint">
+          <b>Drag this blue button up to your browser's Bookmarks Bar — once!</b><br />
+          Auto-updates to the latest version (<b>v1.0.0</b>) on every click &amp; syncs across Chrome on Mac &amp; Windows.<br />
+          (Show Bookmarks Bar: <code>Cmd + Shift + B</code> on Mac · <code>Ctrl + Shift + B</code> on Windows)
+        </div>
+      </div>
+
+      <h2>How to Use</h2>
+      <ol>
+        <li>Open your <b>Verdex</b> chat workspace in any modern browser (or any tab for direct Fillable Forms conversion).</li>
+        <li>Click the <b>&#128196; FILL</b> bookmark in your bookmarks bar.</li>
+        <li>Choose one of the 6 tools (scroll wheel supported), drop your files, and click <b>Run Pipeline</b>.</li>
+        <li>Optional: Load your local <code>.docx/.dotx</code> template once — it is cached privately in your browser's IndexedDB only.</li>
+      </ol>
+
+      <h2>Included Tools</h2>
+      <div class="grid">
+        <div class="card"><b>Thermal FCN &amp; SB</b>Verdex (Writara) pre-processing → formatted <code>.docx</code> + <code>.report.json</code>.</div>
+        <div class="card"><b>FDS, MOP &amp; WIC</b>Verdex (Writara) pre-processing → structured <code>[DRAFT]</code> <code>.docx</code> + <code>.report.json</code>.</div>
+        <div class="card"><b>Fillable Forms</b>Bypasses Verdex — converts <code>.pdf</code> directly to <code>_fillable.pdf</code> in-browser.</div>
+      </div>
+
+      <h2>Alternative Install (Manual Bookmark or DevTools Console)</h2>
+      <div class="btn-row">
+        <button class="copy-btn" id="copy-bm">Copy Auto-Update Bookmarklet</button>
+        <button class="copy-btn secondary" id="copy-off">Copy Offline Bookmarklet</button>
+        <button class="copy-btn secondary" id="copy-js">Copy DevTools Console Script</button>
+        <span class="toast" id="toast"></span>
+      </div>
+    </div>
+  </div>
+
+  <textarea id="raw-bm" style="display:none;">javascript:(()=%3E{const s=document.createElement('script');s.src='https://ercv588-dev.github.io/FILL/fill.js%3Ft='+Date.now();s.onerror=()=%3Ealert('FILL could not reach GitHub Pages. Use the Offline Bookmarklet in install-fill.html.');document.head.appendChild(s);})();</textarea>
+  <textarea id="raw-off" style="display:none;">javascript:(function(){'use strict';const VERSION='1.0.0';const LIVE_HOST='https://ercv588-dev.github.io/FILL';const LIVE_SCRIPT_URL=`${LIVE_HOST}/fill.js`;const LIVE_VERSION_URL=`${LIVE_HOST}/version.json`;const LIBS_BASE=`${LIVE_HOST}/libs`;const PANEL_ID='fill-automation-panel';const existing=document.getElementById(PANEL_ID);if(existing){try{if(window.__fillSuite&amp;&amp;window.__fillSuite.state){window.__fillSuite.state.stopRequested=true;}}catch(_){}existing.remove();}const TOOLS=[{id:'fcn',label:'Thermal FCN',accepts:['.pdf','.docx'],usesVerdex:true,outputDesc:'{stem}_REVIEW_DRAFT_{ts}.docx + .report.json',sections:['PRIORITY – SERVICE TYPE','FCN DURATION','SERVICE REQUEST CLOSEOUT','SERVICE PLAN','CONCERN','Affected Customer','SYMPTOM','SOLUTION','SERVICE REQUEST','Tools Required','Parts Required','Contact Information'],writaraPrompt:(name)=%3E`Writara mode: Rework the attached Field Change Notice (%22${name}%22) into clean, structured technical documentation. `+`Return well-structured Markdown with these exact headings where supported by the source: `+`Document Metadata (FCN Number, Product Line, Description, Priority, Date), PRIORITY - SERVICE TYPE, FCN DURATION, `+`SERVICE REQUEST CLOSEOUT, SERVICE PLAN, CONCERN, Affected Customer, SYMPTOM, SOLUTION, SERVICE REQUEST, `+`Tools Required, Parts Required (as a Markdown table: Part Number | Description | Quantity | Remarks), and Contact Information. `+`Flag any missing required metadata with [REVIEW REQUIRED - not established by source].`},{id:'sb',label:'Thermal SB',accepts:['.pdf','.docx'],usesVerdex:true,outputDesc:'{stem}_REVIEW_DRAFT_{ts}.docx + .report.json',sections:['REQUIRED ACTION - PRIORITY','Models Involved','CONCERN','SOLUTION','Service Procedure','Contact Information'],writaraPrompt:(name)=%3E`Writara mode: Rework the attached Service Bulletin (%22${name}%22) into clean, structured technical documentation. `+`Return well-structured Markdown with these exact headings where supported by the source: `+`Document Metadata (SB Number, Product Line, Description, Priority, Originator, Date, Models Involved), `+`REQUIRED ACTION - PRIORITY, Models Involved, CONCERN, SOLUTION, Service Procedure (numbered/bulleted steps), and Contact Information. `+`Flag any missing required metadata with [REVIEW REQUIRED - not established by source].`},{id:'fds',label:'FDS',accepts:['.docx','.pdf'],usesVerdex:true,outputDesc:'[DRAFT] FDS {number}.docx + .report.json',sections:['PRIORITY','FDS DURATION','SERVICE PLAN','CONCERN','SYMPTOM','SOLUTION','PARTS REQUIRED','TOOLS REQUIRED','PARTS DISPOSITION','RECOMMENDED RETESTING PROCEDURE AFTER REWORK'],writaraPrompt:(name)=%3E`Writara mode: Rework the attached Factory Directed Service document (%22${name}%22) into clean, structured technical documentation. `+`Return well-structured Markdown with these exact headings where supported by the source: `+`Document Metadata (FDS Number, Product Line, Description, Duration, Priority), PRIORITY, FDS DURATION, SERVICE PLAN, `+`CONCERN, SYMPTOM, SOLUTION (with Rework Procedure steps), PARTS REQUIRED (table: Part Number | Description | Quantity), `+`TOOLS REQUIRED, PARTS DISPOSITION, and RECOMMENDED RETESTING PROCEDURE AFTER REWORK.`},{id:'mop',label:'MOP',accepts:['.pdf','.docx'],usesVerdex:true,outputDesc:'[DRAFT] {title}.docx + .report.json',sections:['General Information','Safety Considerations','Required PPE','Risk Assessment','Required Parts, Tools, and Materials','Procedure','Sign-off Details'],writaraPrompt:(name)=%3E`Writara mode: Rework the attached Method of Procedure (%22${name}%22) into clean, structured technical documentation. `+`Return well-structured Markdown with these exact headings: `+`Document Metadata (Title, Document ID, Product Line), General Information, Safety Considerations, Required PPE, `+`Risk Assessment, Required Parts, Tools, and Materials, Procedure (with clear numbered steps and any WARNING!/Caution:/Note: callouts), `+`and Sign-off Details.`},{id:'wic',label:'WIC',accepts:['.docx','.pdf'],usesVerdex:true,outputDesc:'[DRAFT] {docId}.docx + .report.json',sections:['General Information','Checklist','Pre-Inspection','Pre-Startup','Unit Operational','Sign-off Details'],writaraPrompt:(name)=%3E`Writara mode: Rework the attached Warranty Inspection Checklist (%22${name}%22) into clean, structured technical documentation. `+`Return well-structured Markdown with these exact headings: `+`Document Metadata (Document ID, Product), General Information (Installer, Owner, Installation Date, Equipment Received), `+`Checklist, Pre-Inspection (numbered verification steps), Pre-Startup, Unit Operational, and Sign-off Details.`},{id:'fillable',label:'Fillable Forms',accepts:['.pdf'],usesVerdex:false,outputDesc:'{stem}_fillable.pdf (Direct — bypasses Verdex)',sections:[],writaraPrompt:()=%3E''}];const state={toolIndex:0,files:[],running:false,stopRequested:false,minimized:false,useVerdex:true,templatesLoaded:{},logs:[]};const loadedLibs={};function loadScriptOnce(url,globalCheck){if(globalCheck&amp;&amp;globalCheck())return Promise.resolve();if(loadedLibs[url])return loadedLibs[url];loadedLibs[url]=new Promise((resolve,reject)=%3E{const s=document.createElement('script');s.src=url;s.async=true;s.onload=()=%3Eresolve();s.onerror=()=%3Ereject(new Error(`Failed to load self-hosted library: ${url}`));document.head.appendChild(s);});return loadedLibs[url];}async function ensureJSZip(){await loadScriptOnce(`${LIBS_BASE}/jszip.min.js`,()=%3Etypeof window.JSZip!=='undefined');return window.JSZip;}async function ensurePdfLib(){await loadScriptOnce(`${LIBS_BASE}/pdf-lib.min.js`,()=%3Etypeof window.PDFLib!=='undefined');return window.PDFLib;}async function ensurePdfJs(){await loadScriptOnce(`${LIBS_BASE}/pdf.min.js`,()=%3Etypeof window.pdfjsLib!=='undefined');if(window.pdfjsLib&amp;&amp;window.pdfjsLib.GlobalWorkerOptions){window.pdfjsLib.GlobalWorkerOptions.workerSrc=`${LIBS_BASE}/pdf.worker.min.js`;}return window.pdfjsLib;}const DB_NAME='fill_local_templates_v1';const STORE_NAME='templates';function openTemplateDB(){return new Promise((resolve,reject)=%3E{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=%3E{const db=req.result;if(!db.objectStoreNames.contains(STORE_NAME))db.createObjectStore(STORE_NAME);};req.onsuccess=()=%3Eresolve(req.result);req.onerror=()=%3Ereject(req.error);});}async function saveLocalTemplate(toolId,name,arrayBuffer){const db=await openTemplateDB();return new Promise((resolve,reject)=%3E{const tx=db.transaction(STORE_NAME,'readwrite');tx.objectStore(STORE_NAME).put({name,data:arrayBuffer,savedAt:Date.now()},toolId);tx.oncomplete=()=%3Eresolve();tx.onerror=()=%3Ereject(tx.error);});}async function getLocalTemplate(toolId){try{const db=await openTemplateDB();return await new Promise((resolve,reject)=%3E{const tx=db.transaction(STORE_NAME,'readonly');const req=tx.objectStore(STORE_NAME).get(toolId);req.onsuccess=()=%3Eresolve(req.result||null);req.onerror=()=%3Ereject(req.error);});}catch(_){return null;}}async function clearLocalTemplate(toolId){const db=await openTemplateDB();return new Promise((resolve,reject)=%3E{const tx=db.transaction(STORE_NAME,'readwrite');tx.objectStore(STORE_NAME).delete(toolId);tx.oncomplete=()=%3Eresolve();tx.onerror=()=%3Ereject(tx.error);});}const sleep=(ms)=%3Enew Promise((r)=%3EsetTimeout(r,ms));function timestampTag(){const d=new Date();const p=(n)=%3EString(n).padStart(2,'0');return`${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;}function hexId6(){return Math.random().toString(16).slice(2,8).padEnd(6,'0');}function sanitizeFilename(name,fallback='Document'){const clean=String(name||'').replace(/[%3C%3E:%22/\\|%3F*\x00-\x1F]/g,' ').replace(/\s+/g,' ').trim().slice(0,100);return clean||fallback;}function fileStem(filename){return String(filename||'Document').replace(/\.[^.]+$/,'');}function fileExt(filename){const m=String(filename||'').match(/(\.[^.]+)$/);return m%3Fm[1].toLowerCase():'';}function escapeXml(str){return String(str||'').replace(/&amp;/g,'&amp;amp;').replace(/%3C/g,'&amp;lt;').replace(/%3E/g,'&amp;gt;').replace(/%22/g,'&amp;quot;').replace(/'/g,'&amp;apos;');}function triggerDownload(blob,filename){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=%3E{a.remove();URL.revokeObjectURL(url);},1500);}async function sha256Hex(arrayBuffer){try{const hash=await crypto.subtle.digest('SHA-256',arrayBuffer);return Array.from(new Uint8Array(hash)).map((b)=%3Eb.toString(16).padStart(2,'0')).join('');}catch(_){return'';}}async function extractDocxText(arrayBuffer){const JSZip=await ensureJSZip();const zip=await JSZip.loadAsync(arrayBuffer);const docXmlFile=zip.file('word/document.xml');if(!docXmlFile)throw new Error('Invalid DOCX: missing word/document.xml');const xmlStr=await docXmlFile.async('string');const parser=new DOMParser();const xmlDoc=parser.parseFromString(xmlStr,'application/xml');const paras=Array.from(xmlDoc.getElementsByTagNameNS('*','p'));const lines=[];for(const p of paras){const texts=Array.from(p.getElementsByTagNameNS('*','t')).map((t)=%3Et.textContent||'');const line=texts.join('').trim();if(line)lines.push(line);}return lines.join('\n');}async function extractPdfText(arrayBuffer){const pdfjsLib=await ensurePdfJs();const pdf=await pdfjsLib.getDocument({data:arrayBuffer.slice(0)}).promise;const pages=[];for(let i=1;i%3C=pdf.numPages;i++){const page=await pdf.getPage(i);const tc=await page.getTextContent();const text=tc.items.map((it)=%3Eit.str||'').join(' ').replace(/\s+/g,' ').trim();pages.push(`--- Page ${i} ---\n${text}`);}return{text:pages.join('\n\n'),numPages:pdf.numPages};}function isQuickSuiteHost(){return/quicksight\.aws\.amazon\.com/i.test(location.hostname);}function findChatInput(){const exact=document.querySelector('textarea[data-automation-id=%22chat-message-input%22]');if(exact&amp;&amp;!exact.closest(`%23${PANEL_ID}`))return exact;const selectors=['textarea[placeholder*=%22Ask%22 i]','textarea[placeholder*=%22mention%22 i]','textarea','[contenteditable=%22true%22][role=%22textbox%22]','[contenteditable=%22true%22]'];for(const sel of selectors){const els=Array.from(document.querySelectorAll(sel)).filter((el)=%3E{if(el.closest(`%23${PANEL_ID}`))return false;const r=el.getBoundingClientRect();return r.width%3E120&amp;&amp;r.height%3E20;});if(els.length)return els[els.length-1];}return null;}function findSendButton(){const exact=document.querySelector('button[aria-label=%22Send message%22]');if(exact&amp;&amp;!exact.closest(`%23${PANEL_ID}`))return exact;const candidates=Array.from(document.querySelectorAll('button')).filter((b)=%3E{if(b.closest(`%23${PANEL_ID}`))return false;const r=b.getBoundingClientRect();if(r.width===0||r.height===0)return false;const lbl=(b.getAttribute('aria-label')||b.title||b.textContent||'').toLowerCase();return/send|submit|ask/i.test(lbl)||(b.querySelector('svg')&amp;&amp;r.width%3C=48&amp;&amp;r.height%3C=48&amp;&amp;r.y%3Ewindow.innerHeight*0.35);});return candidates.length%3Fcandidates[candidates.length-1]:null;}function findFileInput(){const exact=document.querySelector('div.input-card-footer %3E input[type=%22file%22]');if(exact&amp;&amp;!exact.closest(`%23${PANEL_ID}`))return exact;const inputs=Array.from(document.querySelectorAll('input[type=%22file%22]')).filter((el)=%3E!el.closest(`%23${PANEL_ID}`));return inputs.length%3Finputs[inputs.length-1]:null;}function setNativeInputValue(el,value){if(el.tagName==='TEXTAREA'||el.tagName==='INPUT'){const proto=el.tagName==='TEXTAREA'%3FHTMLTextAreaElement.prototype:HTMLInputElement.prototype;const setter=Object.getOwnPropertyDescriptor(proto,'value')%3F.set;if(setter)setter.call(el,value);else el.value=value;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));}else{el.focus();el.textContent=value;el.dispatchEvent(new InputEvent('input',{bubbles:true,data:value}));}}function collectAssistantMessages(){const container=document.querySelector('div.messages-container');if(container){const children=Array.from(container.children).filter((el)=%3E{if(el.closest(`%23${PANEL_ID}`)||el.classList.contains('empty-state'))return false;return(el.innerText||'').trim().length%3E40;});if(children.length)return children;}const selectors=['[data-testid*=%22message%22 i]','[data-testid*=%22response%22 i]','[class*=%22markdown%22 i]','[class*=%22message%22 i]','article'];const found=[];for(const sel of selectors){const els=Array.from(document.querySelectorAll(sel)).filter((el)=%3E{if(el.closest(`%23${PANEL_ID}`))return false;const txt=(el.innerText||'').trim();return txt.length%3E40;});if(els.length){for(const el of els)found.push(el);}}return found;}async function sendToVerdexAndCapture(file,tool,extractedFallbackText,logFn){if(!isQuickSuiteHost()){throw new Error('Not on AWS QuickSuite chat page. Open QuickSuite Verdex chat or check %22Skip Verdex%22.');}const inputEl=findChatInput();if(!inputEl){throw new Error('Could not locate Verdex chat input box on this page.');}const beforeMsgs=collectAssistantMessages();const beforeLastText=beforeMsgs.length%3F(beforeMsgs[beforeMsgs.length-1].innerText||'').trim():'';let attachedFile=false;let fileInput=findFileInput();if(!fileInput){const plusBtn=Array.from(document.querySelectorAll('button')).find((b)=%3E{if(b.closest(`%23${PANEL_ID}`))return false;const lbl=(b.getAttribute('aria-label')||b.title||b.textContent||'').trim().toLowerCase();return lbl==='+'||/attach|upload|add file/i.test(lbl);});if(plusBtn){plusBtn.click();await sleep(400);fileInput=findFileInput();}}if(fileInput){try{const dt=new DataTransfer();dt.items.add(file);fileInput.files=dt.files;fileInput.dispatchEvent(new Event('change',{bubbles:true}));attachedFile=true;logFn(`Attached %22${file.name}%22 to Verdex chat.`,'info');await sleep(900);}catch(e){logFn(`File attach fallback (will inline extracted text): ${e.message}`,'warn');}}let promptText=tool.writaraPrompt(file.name);if(!attachedFile&amp;&amp;extractedFallbackText){const clipped=extractedFallbackText.slice(0,28000);promptText+=`\n\n--- SOURCE DOCUMENT CONTENT (${file.name}) ---\n${clipped}`;}setNativeInputValue(inputEl,promptText);await sleep(300);const sendBtn=findSendButton();if(sendBtn&amp;&amp;!sendBtn.disabled){sendBtn.click();}else{inputEl.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',code:'Enter',bubbles:true}));}logFn(`Sent %22${file.name}%22 to Verdex (Writara mode). Waiting for response...`,'info');const maxWaitMs=180000;const start=Date.now();let lastSeenText='';let stableSince=0;while(Date.now()-start%3CmaxWaitMs){if(state.stopRequested)throw new Error('Stopped by user.');await sleep(1000);const msgs=collectAssistantMessages();const latest=msgs.length%3F(msgs[msgs.length-1].innerText||'').trim():'';if(!latest||latest===beforeLastText||latest.startsWith('Writara mode:'))continue;if(latest!==lastSeenText){lastSeenText=latest;stableSince=Date.now();}else if(lastSeenText.length%3E80&amp;&amp;Date.now()-stableSince%3E=3500){logFn(`Captured Verdex response (${lastSeenText.length.toLocaleString()} chars).`,'ok');return lastSeenText;}}if(lastSeenText.length%3E80){logFn(`Captured Verdex response after timeout (${lastSeenText.length.toLocaleString()} chars).`,'warn');return lastSeenText;}throw new Error('Timed out waiting for Verdex response.');}function parseStructuredContent(rawText,tool,fallbackStem){const lines=String(rawText||'').replace(/\r\n/g,'\n').split('\n');const metadata={title:fallbackStem,number:'',product:'[REVIEW REQUIRED - not established by source]',description:'[REVIEW REQUIRED - not established by source]',priority:'[REVIEW REQUIRED - not established by source]',date:new Date().toLocaleDateString('en-US')};const sections=[];let current={heading:'Overview',blocks:[]};let tableBuf=[];const flushTable=()=%3E{if(!tableBuf.length)return;const rows=tableBuf.filter((r)=%3E!/^\s*\|%3F[\s:-]+\|[\s|:-]*$/.test(r)).map((r)=%3Er.replace(/^\|/,'').replace(/\|$/,'').split('|').map((c)=%3Ec.trim()));if(rows.length)current.blocks.push({type:'table',rows});tableBuf=[];};for(const rawLine of lines){const line=rawLine.trim();if(!line){flushTable();continue;}const kv=line.match(/^(%3F:[-*]\s*)%3F\*\*%3F(FCN Number|SB Number|FDS Number|Document ID|Title|Product Line|Product|Description|Priority|Date|Duration|Originator)\*\*%3F\s*:\s*(.+)$/i);if(kv){const k=kv[1].toLowerCase();const v=kv[2].replace(/^\*\*|\*\*$/g,'').trim();if(k.includes('number')||k==='document id')metadata.number=v;else if(k==='title')metadata.title=v;else if(k.includes('product'))metadata.product=v;else if(k==='description')metadata.description=v;else if(k==='priority')metadata.priority=v;else if(k==='date')metadata.date=v;}if(line.startsWith('|')&amp;&amp;line.endsWith('|')){tableBuf.push(line);continue;}else{flushTable();}const hMatch=line.match(/^(%23{1,3})\s+(.+)$/);if(hMatch){if(current.blocks.length)sections.push(current);current={heading:hMatch[2].replace(/\*\*/g,'').trim(),level:hMatch[1].length,blocks:[]};continue;}if(tool.sections.some((s)=%3Es.toLowerCase()===line.replace(/[:*]/g,'').toLowerCase())){if(current.blocks.length)sections.push(current);current={heading:line.replace(/[:*]/g,'').trim(),level:1,blocks:[]};continue;}const callout=line.match(/^(WARNING!%3F|CAUTION:%3F|NOTE:%3F|Troubleshooting Tip:)\s*(.*)$/i);if(callout){current.blocks.push({type:'callout',label:callout[1].toUpperCase(),text:callout[2]});continue;}const numMatch=line.match(/^(\d+)[.)]\s+(.+)$/);if(numMatch){current.blocks.push({type:'step',num:numMatch[1],text:numMatch[2].replace(/\*\*/g,'')});continue;}const bulMatch=line.match(/^[-*•]\s+(.+)$/);if(bulMatch){current.blocks.push({type:'bullet',text:bulMatch[1].replace(/\*\*/g,'')});continue;}current.blocks.push({type:'para',text:line.replace(/\*\*/g,'')});}flushTable();if(current.blocks.length)sections.push(current);return{metadata,sections};}function buildParagraphXml(text,opts={}){const color=opts.color%3F`%3Cw:color w:val=%22${opts.color}%22/%3E`:'';const bold=opts.bold%3F'%3Cw:b/%3E':'';const sz=opts.sz%3F`%3Cw:sz w:val=%22${opts.sz}%22/%3E%3Cw:szCs w:val=%22${opts.sz}%22/%3E`:'%3Cw:sz w:val=%2222%22/%3E%3Cw:szCs w:val=%2222%22/%3E';const align=opts.align%3F`%3Cw:jc w:val=%22${opts.align}%22/%3E`:'';const space=`%3Cw:spacing w:before=%22${opts.before || 60}%22 w:after=%22${opts.after || 100}%22 w:line=%22276%22 w:lineRule=%22auto%22/%3E`;const pStyle=opts.style%3F`%3Cw:pStyle w:val=%22${opts.style}%22/%3E`:'';const prefix=opts.prefix%3F`%3Cw:r%3E%3Cw:rPr%3E%3Cw:b/%3E${opts.prefixColor %3F `%3Cw:color w:val=%22${opts.prefixColor}%22/%3E` : ''}${sz}%3C/w:rPr%3E%3Cw:t xml:space=%22preserve%22%3E${escapeXml(opts.prefix)} %3C/w:t%3E%3C/w:r%3E`:'';return`%3Cw:p%3E%3Cw:pPr%3E${pStyle}${align}${space}%3C/w:pPr%3E${prefix}%3Cw:r%3E%3Cw:rPr%3E${bold}${color}${sz}%3C/w:rPr%3E%3Cw:t xml:space=%22preserve%22%3E${escapeXml(text)}%3C/w:t%3E%3C/w:r%3E%3C/w:p%3E`;}function buildTableXml(rows){if(!rows||!rows.length)return'';const colCount=Math.max(...rows.map((r)=%3Er.length));const colW=Math.floor(9360/Math.max(colCount,1));const grid=Array.from({length:colCount},()=%3E`%3Cw:gridCol w:w=%22${colW}%22/%3E`).join('');const trs=rows.map((row,rIdx)=%3E{const isHeader=rIdx===0;const shd=isHeader%3F'%3Cw:shd w:val=%22clear%22 w:color=%22auto%22 w:fill=%221E293B%22/%3E':rIdx%252===1%3F'%3Cw:shd w:val=%22clear%22 w:color=%22auto%22 w:fill=%22F8FAFC%22/%3E':'';const textColor=isHeader%3F'FFFFFF':'0F172A';const cells=Array.from({length:colCount},(_,cIdx)=%3E{const val=row[cIdx]||'';return`%3Cw:tc%3E%3Cw:tcPr%3E%3Cw:tcW w:w=%22${colW}%22 w:type=%22dxa%22/%3E${shd}%3Cw:tcMar%3E%3Cw:top w:w=%2280%22 w:type=%22dxa%22/%3E%3Cw:bottom w:w=%2280%22 w:type=%22dxa%22/%3E%3Cw:left w:w=%22120%22 w:type=%22dxa%22/%3E%3Cw:right w:w=%22120%22 w:type=%22dxa%22/%3E%3C/w:tcMar%3E%3C/w:tcPr%3E${buildParagraphXml(val, { bold: isHeader, color: textColor, sz: 20, before: 20, after: 20 })}%3C/w:tc%3E`;}).join('');return`%3Cw:tr%3E${isHeader %3F '%3Cw:trPr%3E%3Cw:tblHeader/%3E%3Cw:cantSplit/%3E%3C/w:trPr%3E' : '%3Cw:trPr%3E%3Cw:cantSplit/%3E%3C/w:trPr%3E'}${cells}%3C/w:tr%3E`;}).join('');return`%3Cw:tbl%3E%3Cw:tblPr%3E%3Cw:tblW w:w=%229360%22 w:type=%22dxa%22/%3E%3Cw:tblBorders%3E%3Cw:top w:val=%22single%22 w:sz=%224%22 w:space=%220%22 w:color=%22CBD5E1%22/%3E%3Cw:left w:val=%22single%22 w:sz=%224%22 w:space=%220%22 w:color=%22CBD5E1%22/%3E%3Cw:bottom w:val=%22single%22 w:sz=%224%22 w:space=%220%22 w:color=%22CBD5E1%22/%3E%3Cw:right w:val=%22single%22 w:sz=%224%22 w:space=%220%22 w:color=%22CBD5E1%22/%3E%3Cw:insideH w:val=%22single%22 w:sz=%224%22 w:space=%220%22 w:color=%22CBD5E1%22/%3E%3Cw:insideV w:val=%22single%22 w:sz=%224%22 w:space=%220%22 w:color=%22CBD5E1%22/%3E%3C/w:tblBorders%3E%3C/w:tblPr%3E%3Cw:tblGrid%3E${grid}%3C/w:tblGrid%3E${trs}%3C/w:tbl%3E`;}function buildBodyXml(parsed,tool){const parts=[];const docLabel=tool.label.toUpperCase();const titleLine=parsed.metadata.number%3F`${docLabel} ${parsed.metadata.number}`:`${docLabel} — ${parsed.metadata.title}`;parts.push(buildParagraphXml('DRAFT FOR TECHNICAL REVIEW',{bold:true,color:'FE5B1B',sz:22,align:'center',before:0,after:80}));parts.push(buildParagraphXml(titleLine,{bold:true,color:'0F172A',sz:32,align:'center',before:40,after:160}));parts.push(buildTableXml([['Field','Value'],['Document Type',tool.label],['Product Line',parsed.metadata.product],['Description / Title',parsed.metadata.description!=='[REVIEW REQUIRED - not established by source]'%3Fparsed.metadata.description:parsed.metadata.title],['Priority',parsed.metadata.priority],['Date',parsed.metadata.date]]));parts.push(buildParagraphXml('',{before:40,after:40}));const useStepTable=tool.id==='mop'||tool.id==='wic';for(const sec of parsed.sections){const isOrange=/affected customer|service procedure|rework procedure/i.test(sec.heading);parts.push(buildParagraphXml(sec.heading,{bold:true,color:isOrange%3F'FE5B1B':'0F172A',sz:sec.level===2%3F24:26,before:180,after:80}));let stepRows=[];const flushSteps=()=%3E{if(!stepRows.length)return;parts.push(buildTableXml([['Step','Action / Instruction','Done'],...stepRows]));stepRows=[];};for(const blk of sec.blocks){if(blk.type==='step'&amp;&amp;useStepTable){stepRows.push([blk.num,blk.text,'']);continue;}flushSteps();if(blk.type==='table'){parts.push(buildTableXml(blk.rows));}else if(blk.type==='callout'){const cColor=/WARNING/i.test(blk.label)%3F'DC2626':/CAUTION/i.test(blk.label)%3F'EA580C':'0F172A';parts.push(buildParagraphXml(blk.text,{prefix:blk.label,prefixColor:cColor,before:80,after:80}));}else if(blk.type==='bullet'){parts.push(buildParagraphXml(`•  ${blk.text}`,{before:40,after:40}));}else if(blk.type==='step'){parts.push(buildParagraphXml(`${blk.num}.  ${blk.text}`,{before:40,after:60}));}else{parts.push(buildParagraphXml(blk.text,{before:40,after:80}));}}flushSteps();}return parts.join('');}async function buildDocxBlob(parsed,tool){const JSZip=await ensureJSZip();const localTpl=await getLocalTemplate(tool.id);const bodyXml=buildBodyXml(parsed,tool);if(localTpl&amp;&amp;localTpl.data){const zip=await JSZip.loadAsync(localTpl.data.slice(0));const docFile=zip.file('word/document.xml');if(docFile){let xml=await docFile.async('string');const sectMatch=xml.match(/(%3Cw:sectPr[\s\S]*%3F%3C\/w:sectPr%3E)/);const sectPr=sectMatch%3FsectMatch[1]:'';xml=xml.replace(/%3Cw:body%3E[\s\S]*%3C\/w:body%3E/,`%3Cw:body%3E${bodyXml}${sectPr}%3C/w:body%3E`);zip.file('word/document.xml',xml);const ctFile=zip.file('[Content_Types].xml');if(ctFile){const ct=(await ctFile.async('string')).replace('wordprocessingml.template.main+xml','wordprocessingml.document.main+xml');zip.file('[Content_Types].xml',ct);}return await zip.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});}}const zip=new JSZip();zip.file('[Content_Types].xml',`%3C%3Fxml version=%221.0%22 encoding=%22UTF-8%22 standalone=%22yes%22%3F%3E`+`%3CTypes xmlns=%22http://schemas.openxmlformats.org/package/2006/content-types%22%3E`+`%3CDefault Extension=%22rels%22 ContentType=%22application/vnd.openxmlformats-package.relationships+xml%22/%3E`+`%3CDefault Extension=%22xml%22 ContentType=%22application/xml%22/%3E`+`%3COverride PartName=%22/word/document.xml%22 ContentType=%22application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml%22/%3E`+`%3C/Types%3E`);zip.file('_rels/.rels',`%3C%3Fxml version=%221.0%22 encoding=%22UTF-8%22 standalone=%22yes%22%3F%3E`+`%3CRelationships xmlns=%22http://schemas.openxmlformats.org/package/2006/relationships%22%3E`+`%3CRelationship Id=%22rId1%22 Type=%22http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument%22 Target=%22word/document.xml%22/%3E`+`%3C/Relationships%3E`);zip.file('word/document.xml',`%3C%3Fxml version=%221.0%22 encoding=%22UTF-8%22 standalone=%22yes%22%3F%3E`+`%3Cw:document xmlns:w=%22http://schemas.openxmlformats.org/wordprocessingml/2006/main%22%3E`+`%3Cw:body%3E${bodyXml}%3Cw:sectPr%3E%3Cw:pgSz w:w=%2212240%22 w:h=%2215840%22/%3E%3Cw:pgMar w:top=%221080%22 w:right=%221080%22 w:bottom=%221080%22 w:left=%221080%22/%3E%3C/w:sectPr%3E%3C/w:body%3E`+`%3C/w:document%3E`);return await zip.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});}function resolveOutputNames(tool,file,parsed){const stem=sanitizeFilename(fileStem(file.name),tool.id.toUpperCase());const ts=`${timestampTag()}_${hexId6()}`;if(tool.id==='fcn'||tool.id==='sb'){const base=`${stem}_REVIEW_DRAFT_${ts}`;return{docx:`${base}.docx`,report:`${base}.report.json`};}if(tool.id==='fds'){const num=parsed.metadata.number%3FsanitizeFilename(parsed.metadata.number,stem):`REVIEW REQUIRED - ${stem}`;const base=`[DRAFT] FDS ${num}`;return{docx:`${base}.docx`,report:`${base}.report.json`};}if(tool.id==='mop'){const title=sanitizeFilename(parsed.metadata.title||stem,stem);const base=`[DRAFT] ${title}`;return{docx:`${base}.docx`,report:`${base}.report.json`};}if(tool.id==='wic'){const docId=stem.replace(/^\[DRAFT\]\s*/i,'').replace(/(_Rev[A-Z0-9]+|_ERC)$/i,'').trim()||stem;const base=`[DRAFT] ${docId}`;return{docx:`${base}.docx`,report:`${base}.report.json`};}return{docx:`${stem}_Reworked.docx`,report:`${stem}_Reworked.report.json`};}async function convertToFillablePdf(file,logFn){const PDFLib=await ensurePdfLib();const pdfjsLib=await ensurePdfJs();const arrayBuffer=await file.arrayBuffer();const pdfJsDoc=await pdfjsLib.getDocument({data:arrayBuffer.slice(0)}).promise;const pdfDoc=await PDFLib.PDFDocument.load(arrayBuffer.slice(0),{ignoreEncryption:true});const form=pdfDoc.getForm();const pages=pdfDoc.getPages();const fillBlue=PDFLib.rgb(0.7,0.84,0.96);const borderBlue=PDFLib.rgb(0.64,0.79,0.93);const textBlack=PDFLib.rgb(0,0,0);let fieldIdx=0;let textCount=0;let checkCount=0;for(let p=0;p%3CpdfJsDoc.numPages;p++){if(state.stopRequested)throw new Error('Stopped by user.');const jsPage=await pdfJsDoc.getPage(p+1);const tc=await jsPage.getTextContent();const pdfPage=pages[p];const{width:pageW,height:pageH}=pdfPage.getSize();const placed=[];const overlaps=(x,y,w,h)=%3Eplaced.some((r)=%3E!(x+w%3Cr.x||x%3Er.x+r.w||y+h%3Cr.y||y%3Er.y+r.h));for(const item of tc.items){const str=(item.str||'').trim();if(!str)continue;const tx=item.transform;const x=tx[4];const y=tx[5];const w=Math.max(item.width||20,10);const h=Math.max(Math.abs(tx[3])||11,10);if(/^[_-]{5,}$/.test(str)){const fw=Math.min(Math.max(w,60),pageW-x-24);const fh=Math.max(h+4,14);if(fw%3E=40&amp;&amp;!overlaps(x,y-2,fw,fh)){fieldIdx++;const tf=form.createTextField(`fill_line_p${p + 1}_${fieldIdx}`);tf.addToPage(pdfPage,{x,y:Math.max(4,y-2),width:fw,height:fh,borderWidth:0,textColor:textBlack});placed.push({x,y:y-2,w:fw,h:fh});textCount++;}continue;}if(/^(yes|no|pass|fail|done|☐)$/i.test(str)){const cx=str==='☐'%3Fx:x+w+5;const cy=Math.max(4,y-1);const sz=11;if(cx+sz%3CpageW-12&amp;&amp;!overlaps(cx,cy,sz,sz)){fieldIdx++;const cb=form.createCheckBox(`fill_chk_p${p + 1}_${fieldIdx}`);cb.addToPage(pdfPage,{x:cx,y:cy,width:sz,height:sz,backgroundColor:fillBlue,borderColor:borderBlue,borderWidth:0.5,textColor:textBlack});placed.push({x:cx,y:cy,w:sz,h:sz});checkCount++;}continue;}if(/(signature|signed|date|time|name|company|phone|service request|comments|remarks|notes)\s*:$/i.test(str)){const isMulti=/(comments|remarks|notes)\s*:$/i.test(str);const fx=isMulti%3Fx:x+w+6;const fw=Math.min(isMulti%3FpageW-x-36:165,pageW-fx-24);const fh=isMulti%3F46:16;const fy=isMulti%3FMath.max(12,y-fh-4):Math.max(4,y-2);if(fw%3E=45&amp;&amp;!overlaps(fx,fy,fw,fh)){fieldIdx++;const tf=form.createTextField(`fill_lbl_p${p + 1}_${fieldIdx}`);if(isMulti)tf.enableMultiline();tf.addToPage(pdfPage,{x:fx,y:fy,width:fw,height:fh,backgroundColor:fillBlue,borderColor:borderBlue,borderWidth:0.25,textColor:textBlack});placed.push({x:fx,y:fy,w:fw,h:fh});textCount++;}}}}const outBytes=await pdfDoc.save();const outName=`${sanitizeFilename(fileStem(file.name), 'Form')}_fillable.pdf`;logFn(`Created %22${outName}%22 (${textCount} text fields, ${checkCount} checkboxes).`,'ok');return{blob:new Blob([outBytes],{type:'application/pdf'}),filename:outName,textCount,checkCount};}const panel=document.createElement('div');panel.id=PANEL_ID;panel.style.cssText=['position:fixed','top:16px','right:16px','width:392px','max-height:88vh','display:flex','flex-direction:column','background:%23ffffff','color:%230f172a','color-scheme:light','border:1px solid %23cbd5e1','border-radius:14px','box-shadow:0 18px 46px rgba(15,23,42,0.18),0 2px 8px rgba(15,23,42,0.08)','z-index:2147483647','font-family:-apple-system,BlinkMacSystemFont,%22Segoe UI%22,Roboto,sans-serif','font-size:12.5px','overflow:hidden'].join(';');panel.innerHTML=`%0A%3Cstyle%3E%23${PANEL_ID}*{box-sizing:border-box;}%23${PANEL_ID}button{transition:background 0.15s,opacity 0.15s;font-family:inherit;cursor:pointer;}%23${PANEL_ID}button:not(:disabled):hover{filter:brightness(0.96);}%23${PANEL_ID}button:disabled{opacity:0.5;cursor:not-allowed;}%23${PANEL_ID}.hdr{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;background:linear-gradient(135deg,%230f172a 0%25,%231e293b 100%25);color:%23f8fafc;cursor:move;user-select:none;}%23${PANEL_ID}.hdr-left{display:flex;align-items:center;gap:8px;}%23${PANEL_ID}.badge{background:%232563eb;color:%23fff;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;}%23${PANEL_ID}.hdr-btns{display:flex;gap:5px;}%23${PANEL_ID}.icon-btn{background:rgba(255,255,255,0.12);border:none;color:%23f8fafc;border-radius:6px;width:24px;height:24px;font-size:12px;display:flex;align-items:center;justify-content:center;}%23${PANEL_ID}.body{padding:12px 14px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;}%23${PANEL_ID}.row{display:flex;align-items:center;gap:8px;}%23${PANEL_ID}select{width:100%25;padding:7px 10px;border:1px solid %23cbd5e1;border-radius:8px;background:%23f8fafc;color:%230f172a;font-weight:600;font-size:12.5px;}%23${PANEL_ID}.dropzone{border:1.5px dashed %2394a3b8;background:%23f8fafc;border-radius:10px;padding:12px;text-align:center;color:%23475569;cursor:pointer;}%23${PANEL_ID}.dropzone.drag{border-color:%232563eb;background:%23eff6ff;color:%231d4ed8;}%23${PANEL_ID}.pill{font-size:11px;padding:3px 8px;border-radius:6px;background:%23f1f5f9;color:%23334155;border:1px solid %23e2e8f0;}%23${PANEL_ID}.primary{background:linear-gradient(180deg,%232563eb 0%25,%231d4ed8 100%25);color:%23fff;border:none;border-radius:8px;padding:9px 14px;font-weight:700;font-size:12.5px;flex:1;}%23${PANEL_ID}.secondary{background:%23f1f5f9;color:%230f172a;border:1px solid %23cbd5e1;border-radius:8px;padding:7px 10px;font-weight:600;font-size:11.5px;}%23${PANEL_ID}.danger{background:%23fee2e2;color:%23b91c1c;border:1px solid %23fecaca;border-radius:8px;padding:9px 12px;font-weight:700;font-size:12px;}%23${PANEL_ID}.prog-wrap{height:6px;background:%23e2e8f0;border-radius:999px;overflow:hidden;}%23${PANEL_ID}.prog-bar{height:100%25;width:0%25;background:%232563eb;transition:width 0.2s;}%23${PANEL_ID}.log{background:%230f172a;color:%23e2e8f0;border-radius:8px;padding:8px 10px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;height:130px;overflow-y:auto;line-height:1.45;}%23${PANEL_ID}.log-ok{color:%234ade80;}%23${PANEL_ID}.log-warn{color:%23fbbf24;}%23${PANEL_ID}.log-err{color:%23f87171;}%23${PANEL_ID}.log-info{color:%2393c5fd;}%3C/style%3E%3Cdiv class=%22hdr%22 id=%22fill-hdr%22 title=%22Drag to move · Double-click to minimize/restore%22%3E%3Cdiv class=%22hdr-left%22%3E%3Cspan style=%22font-size:15px;%22%3E&amp;%23128196;%3C/span%3E%3Cb style=%22font-size:14px;letter-spacing:0.4px;%22%3EFILL%3C/b%3E%3Cspan class=%22badge%22%3Ev${VERSION}%3C/span%3E%3C/div%3E%3Cdiv class=%22hdr-btns%22%3E%3Cbutton class=%22icon-btn%22 id=%22fill-update%22 title=%22Check for updates%22%3E&amp;%238635;%3C/button%3E%3Cbutton class=%22icon-btn%22 id=%22fill-min%22 title=%22Minimize / Restore%22%3E&amp;minus;%3C/button%3E%3Cbutton class=%22icon-btn%22 id=%22fill-close%22 title=%22Close%22%3E&amp;times;%3C/button%3E%3C/div%3E%3C/div%3E%3Cdiv class=%22body%22 id=%22fill-body%22%3E%3Cdiv%3E%3Cdiv style=%22font-size:11px;font-weight:700;color:%23475569;margin-bottom:4px;%22%3ETOOL SELECTOR (scroll wheel supported)%3C/div%3E%3Cselect id=%22fill-tool%22%3E%3C/select%3E%3Cdiv id=%22fill-tool-meta%22 style=%22font-size:11px;color:%2364748b;margin-top:4px;%22%3E%3C/div%3E%3C/div%3E%3Cdiv class=%22row%22 id=%22fill-verdex-row%22 style=%22justify-content:space-between;background:%23f8fafc;border:1px solid %23e2e8f0;border-radius:8px;padding:7px 10px;%22%3E%3Clabel style=%22display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:600;color:%231e293b;%22%3E%3Cinput type=%22checkbox%22 id=%22fill-use-verdex%22 checked /%3E%0AVerdex (Writara) Pre-Processing%0A%3C/label%3E%3Cspan id=%22fill-host-badge%22 class=%22pill%22%3E%3C/span%3E%3C/div%3E%3Cdiv class=%22row%22 id=%22fill-tpl-row%22 style=%22justify-content:space-between;%22%3E%3Cspan id=%22fill-tpl-status%22 style=%22font-size:11px;color:%23475569;%22%3ETemplate: Built-in Generic%3C/span%3E%3Cdiv class=%22row%22 style=%22gap:5px;%22%3E%3Cbutton class=%22secondary%22 id=%22fill-tpl-load%22 title=%22Cache your local .docx/.dotx template privately in this browser%22%3ELoad Template%3C/button%3E%3Cbutton class=%22secondary%22 id=%22fill-tpl-clear%22 style=%22display:none;%22 title=%22Remove cached local template%22%3EClear%3C/button%3E%3Cinput type=%22file%22 id=%22fill-tpl-input%22 accept=%22.docx,.dotx%22 style=%22display:none;%22 /%3E%3C/div%3E%3C/div%3E%3Cdiv class=%22dropzone%22 id=%22fill-drop%22%3E%3Cdiv style=%22font-weight:700;color:%230f172a;%22%3EDrop files here or click to browse%3C/div%3E%3Cdiv id=%22fill-drop-sub%22 style=%22font-size:11px;margin-top:2px;%22%3EAccepted: .pdf, .docx%3C/div%3E%3Cinput type=%22file%22 id=%22fill-file-input%22 multiple style=%22display:none;%22 /%3E%3C/div%3E%3Cdiv id=%22fill-file-list%22 style=%22font-size:11.5px;color:%23334155;max-height:66px;overflow-y:auto;%22%3E%3C/div%3E%3Cdiv class=%22row%22%3E%3Cbutton class=%22primary%22 id=%22fill-run%22%3E&amp;%239654; Run Pipeline%3C/button%3E%3Cbutton class=%22danger%22 id=%22fill-stop%22 disabled%3EStop%3C/button%3E%3Cbutton class=%22secondary%22 id=%22fill-clear%22%3EClear%3C/button%3E%3C/div%3E%3Cdiv class=%22prog-wrap%22%3E%3Cdiv class=%22prog-bar%22 id=%22fill-prog%22%3E%3C/div%3E%3C/div%3E%3Cdiv class=%22log%22 id=%22fill-log%22%3E%3C/div%3E%3C/div%3E%0A`;document.body.appendChild(panel);const elHdr=panel.querySelector('%23fill-hdr');const elBody=panel.querySelector('%23fill-body');const elTool=panel.querySelector('%23fill-tool');const elToolMeta=panel.querySelector('%23fill-tool-meta');const elVerdexRow=panel.querySelector('%23fill-verdex-row');const elUseVerdex=panel.querySelector('%23fill-use-verdex');const elHostBadge=panel.querySelector('%23fill-host-badge');const elTplRow=panel.querySelector('%23fill-tpl-row');const elTplStatus=panel.querySelector('%23fill-tpl-status');const elTplLoad=panel.querySelector('%23fill-tpl-load');const elTplClear=panel.querySelector('%23fill-tpl-clear');const elTplInput=panel.querySelector('%23fill-tpl-input');const elDrop=panel.querySelector('%23fill-drop');const elDropSub=panel.querySelector('%23fill-drop-sub');const elFileInput=panel.querySelector('%23fill-file-input');const elFileList=panel.querySelector('%23fill-file-list');const elRun=panel.querySelector('%23fill-run');const elStop=panel.querySelector('%23fill-stop');const elClear=panel.querySelector('%23fill-clear');const elProg=panel.querySelector('%23fill-prog');const elLog=panel.querySelector('%23fill-log');TOOLS.forEach((t,i)=%3E{const opt=document.createElement('option');opt.value=String(i);opt.textContent=t.label;elTool.appendChild(opt);});function log(msg,level='info'){const ts=new Date().toLocaleTimeString([],{hour12:false});const div=document.createElement('div');div.className=`log-${level}`;div.textContent=`[${ts}] ${msg}`;elLog.appendChild(div);elLog.scrollTop=elLog.scrollHeight;}function setProgress(pct){elProg.style.width=`${Math.max(0, Math.min(100, pct))}%25`;}async function refreshToolUI(){const tool=TOOLS[state.toolIndex];elTool.value=String(state.toolIndex);elToolMeta.textContent=`Output: ${tool.outputDesc}`;elDropSub.textContent=`Accepted: ${tool.accepts.join(', ')}`;elFileInput.accept=tool.accepts.join(',');elVerdexRow.style.display=tool.usesVerdex%3F'flex':'none';elTplRow.style.display=tool.usesVerdex%3F'flex':'none';elHostBadge.textContent=isQuickSuiteHost()%3F'QuickSuite OK':'Offline Mode';elHostBadge.style.color=isQuickSuiteHost()%3F'%2315803d':'%23b45309';if(tool.usesVerdex){const cached=await getLocalTemplate(tool.id);if(cached&amp;&amp;cached.name){elTplStatus.textContent=`Template: ${cached.name} (local)`;elTplClear.style.display='inline-block';}else{elTplStatus.textContent='Template: Built-in Generic';elTplClear.style.display='none';}}}function renderFileList(){if(!state.files.length){elFileList.innerHTML='%3Cspan style=%22color:%2394a3b8;%22%3ENo files queued.%3C/span%3E';return;}elFileList.innerHTML=state.files.map((f,i)=%3E`%3Cdiv%3E${i + 1}. %3Cb%3E${escapeXml(f.name)}%3C/b%3E (${(f.size / 1024).toFixed(1)} KB)%3C/div%3E`).join('');}function queueFiles(fileList){const tool=TOOLS[state.toolIndex];const added=[];for(const f of Array.from(fileList||[])){if(f.name.startsWith('~$'))continue;if(!tool.accepts.includes(fileExt(f.name))){log(`Skipped %22${f.name}%22 (expected ${tool.accepts.join(', ')}).`,'warn');continue;}state.files.push(f);added.push(f.name);}if(added.length)log(`Queued ${added.length} file(s) for ${tool.label}.`,'info');renderFileList();}elTool.addEventListener('change',()=%3E{state.toolIndex=Number(elTool.value)||0;state.files=[];renderFileList();refreshToolUI();});elTool.addEventListener('wheel',(e)=%3E{e.preventDefault();if(state.running)return;const dir=e.deltaY%3E0%3F1:-1;state.toolIndex=(state.toolIndex+dir+TOOLS.length)%25TOOLS.length;state.files=[];renderFileList();refreshToolUI();});elUseVerdex.addEventListener('change',()=%3E{state.useVerdex=elUseVerdex.checked;});elTplLoad.addEventListener('click',()=%3EelTplInput.click());elTplInput.addEventListener('change',async()=%3E{const f=elTplInput.files&amp;&amp;elTplInput.files[0];if(!f)return;const tool=TOOLS[state.toolIndex];const buf=await f.arrayBuffer();await saveLocalTemplate(tool.id,f.name,buf);log(`Cached local template %22${f.name}%22 for ${tool.label} (browser-only IndexedDB).`,'ok');elTplInput.value='';refreshToolUI();});elTplClear.addEventListener('click',async()=%3E{const tool=TOOLS[state.toolIndex];await clearLocalTemplate(tool.id);log(`Cleared local template for ${tool.label}.`,'info');refreshToolUI();});elDrop.addEventListener('click',()=%3EelFileInput.click());elFileInput.addEventListener('change',()=%3E{queueFiles(elFileInput.files);elFileInput.value='';});elDrop.addEventListener('dragover',(e)=%3E{e.preventDefault();elDrop.classList.add('drag');});elDrop.addEventListener('dragleave',()=%3EelDrop.classList.remove('drag'));elDrop.addEventListener('drop',(e)=%3E{e.preventDefault();elDrop.classList.remove('drag');queueFiles(e.dataTransfer.files);});let dragStart=null;elHdr.addEventListener('mousedown',(e)=%3E{if(e.target.closest('button'))return;const r=panel.getBoundingClientRect();dragStart={dx:e.clientX-r.left,dy:e.clientY-r.top};});window.addEventListener('mousemove',(e)=%3E{if(!dragStart)return;panel.style.right='auto';panel.style.left=`${Math.max(4, Math.min(window.innerWidth - 80, e.clientX - dragStart.dx))}px`;panel.style.top=`${Math.max(4, Math.min(window.innerHeight - 40, e.clientY - dragStart.dy))}px`;});window.addEventListener('mouseup',()=%3E{dragStart=null;});const toggleMin=()=%3E{state.minimized=!state.minimized;elBody.style.display=state.minimized%3F'none':'flex';};elHdr.addEventListener('dblclick',(e)=%3E{if(!e.target.closest('button'))toggleMin();});panel.querySelector('%23fill-min').addEventListener('click',toggleMin);panel.querySelector('%23fill-close').addEventListener('click',()=%3E{state.stopRequested=true;panel.remove();});panel.querySelector('%23fill-update').addEventListener('click',async()=%3E{log('Checking for FILL updates...','info');try{const res=await fetch(`${LIVE_VERSION_URL}%3Ft=${Date.now()}`);const data=await res.json();if(data.version&amp;&amp;data.version!==VERSION){log(`New version v${data.version} available! Reloading...`,'ok');const s=document.createElement('script');s.src=`${LIVE_SCRIPT_URL}%3Ft=${Date.now()}`;document.head.appendChild(s);}else{log(`FILL v${VERSION} is up to date.`,'ok');}}catch(e){log(`Update check failed: ${e.message}`,'warn');}});elClear.addEventListener('click',()=%3E{state.files=[];renderFileList();setProgress(0);log('Cleared file queue.','info');});elStop.addEventListener('click',()=%3E{state.stopRequested=true;log('Stop requested...','warn');});elRun.addEventListener('click',async()=%3E{if(state.running)return;if(!state.files.length){log('Add at least one input file first.','warn');return;}const tool=TOOLS[state.toolIndex];state.running=true;state.stopRequested=false;elRun.disabled=true;elStop.disabled=false;elTool.disabled=true;setProgress(5);try{for(let i=0;i%3Cstate.files.length;i++){if(state.stopRequested)break;const file=state.files[i];log(`Processing (${i + 1}/${state.files.length}): ${file.name}`,'info');setProgress(Math.round(((i+0.2)/state.files.length)*100));if(tool.id==='fillable'){const res=await convertToFillablePdf(file,log);triggerDownload(res.blob,res.filename);}else{const buf=await file.arrayBuffer();const sourceSha=await sha256Hex(buf);const ext=fileExt(file.name);const extracted=ext==='.pdf'%3F(await extractPdfText(buf)).text:await extractDocxText(buf);let workingText=extracted;let usedVerdex=false;if(state.useVerdex&amp;&amp;isQuickSuiteHost()){workingText=await sendToVerdexAndCapture(file,tool,extracted,log);usedVerdex=true;}else if(state.useVerdex&amp;&amp;!isQuickSuiteHost()){log('Not on QuickSuite — running direct client-side conversion without Verdex.','warn');}const parsed=parseStructuredContent(workingText,tool,fileStem(file.name));const docxBlob=await buildDocxBlob(parsed,tool);const names=resolveOutputNames(tool,file,parsed);const report={tool:tool.id,version:VERSION,source:file.name,source_sha256:sourceSha,output:names.docx,verdex_writara_used:usedVerdex,sections_generated:parsed.sections.length,status:'generated_requires_review',generated_at:new Date().toISOString()};triggerDownload(docxBlob,names.docx);await sleep(250);triggerDownload(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}),names.report);log(`Downloaded %22${names.docx}%22 + %22${names.report}%22.`,'ok');}setProgress(Math.round(((i+1)/state.files.length)*100));}log(state.stopRequested%3F'Run stopped.':'All queued files completed!',state.stopRequested%3F'warn':'ok');}catch(err){log(`Error: ${err.message}`,'err');}finally{state.running=false;elRun.disabled=false;elStop.disabled=true;elTool.disabled=false;}});window.__fillSuite={VERSION,state,TOOLS};refreshToolUI();renderFileList();log(`FILL v${VERSION} ready. Select a tool and drop files to begin.`,'ok');})();</textarea>
+  <textarea id="raw-js" style="display:none;">/**
+ * FILL — Browser-Based Document Rework &amp; Fillable Forms Automation Suite
+ * Zero-install, cross-browser (Chrome, Edge, Firefox, Safari) on Windows &amp; macOS.
+ *
+ * Pipeline:
+ * - Standard Docs (Thermal FCN, Thermal SB, FDS, MOP, WIC):
+ *     Step 1: Send input document to Verdex (Writara mode) on AWS QuickSuite &amp; capture output.
+ *     Step 2: Convert Verdex output into formatted .docx (+ .report.json) 100% client-side.
+ * - Fillable Forms:
+ *     Bypasses Verdex — converts .pdf -&gt; _fillable.pdf directly in-browser.
+ *
+ * Privacy &amp; Sanitization:
+ * - 100% client-side processing using self-hosted libraries (no third-party CDNs).
+ * - Optional local .docx/.dotx templates are cached privately in browser IndexedDB only.
+ */
+(function () {
+  'use strict';
+
+  const VERSION = '1.0.0';
+  const LIVE_HOST = 'https://ercv588-dev.github.io/FILL';
+  const LIVE_SCRIPT_URL = `${LIVE_HOST}/fill.js`;
+  const LIVE_VERSION_URL = `${LIVE_HOST}/version.json`;
+  const LIBS_BASE = `${LIVE_HOST}/libs`;
+  const PANEL_ID = 'fill-automation-panel';
+
+  // Always replace any older panel version on click so updates take effect immediately
+  const existing = document.getElementById(PANEL_ID);
+  if (existing) {
+    try {
+      if (window.__fillSuite &amp;&amp; window.__fillSuite.state) {
+        window.__fillSuite.state.stopRequested = true;
+      }
+    } catch (_) {}
+    existing.remove();
+  }
+
+  // ---------- Tool Registry (matches all 6 Python FILL tools) ----------
+  const TOOLS = [
+    {
+      id: 'fcn',
+      label: 'Thermal FCN',
+      accepts: ['.pdf', '.docx'],
+      usesVerdex: true,
+      outputDesc: '{stem}_REVIEW_DRAFT_{ts}.docx + .report.json',
+      sections: [
+        'PRIORITY – SERVICE TYPE',
+        'FCN DURATION',
+        'SERVICE REQUEST CLOSEOUT',
+        'SERVICE PLAN',
+        'CONCERN',
+        'Affected Customer',
+        'SYMPTOM',
+        'SOLUTION',
+        'SERVICE REQUEST',
+        'Tools Required',
+        'Parts Required',
+        'Contact Information'
+      ],
+      writaraPrompt: (name) =&gt;
+        `Writara mode: Rework the attached Field Change Notice (&quot;${name}&quot;) into clean, structured technical documentation. ` +
+        `Return well-structured Markdown with these exact headings where supported by the source: ` +
+        `Document Metadata (FCN Number, Product Line, Description, Priority, Date), PRIORITY - SERVICE TYPE, FCN DURATION, ` +
+        `SERVICE REQUEST CLOSEOUT, SERVICE PLAN, CONCERN, Affected Customer, SYMPTOM, SOLUTION, SERVICE REQUEST, ` +
+        `Tools Required, Parts Required (as a Markdown table: Part Number | Description | Quantity | Remarks), and Contact Information. ` +
+        `Flag any missing required metadata with [REVIEW REQUIRED - not established by source].`
+    },
+    {
+      id: 'sb',
+      label: 'Thermal SB',
+      accepts: ['.pdf', '.docx'],
+      usesVerdex: true,
+      outputDesc: '{stem}_REVIEW_DRAFT_{ts}.docx + .report.json',
+      sections: [
+        'REQUIRED ACTION - PRIORITY',
+        'Models Involved',
+        'CONCERN',
+        'SOLUTION',
+        'Service Procedure',
+        'Contact Information'
+      ],
+      writaraPrompt: (name) =&gt;
+        `Writara mode: Rework the attached Service Bulletin (&quot;${name}&quot;) into clean, structured technical documentation. ` +
+        `Return well-structured Markdown with these exact headings where supported by the source: ` +
+        `Document Metadata (SB Number, Product Line, Description, Priority, Originator, Date, Models Involved), ` +
+        `REQUIRED ACTION - PRIORITY, Models Involved, CONCERN, SOLUTION, Service Procedure (numbered/bulleted steps), and Contact Information. ` +
+        `Flag any missing required metadata with [REVIEW REQUIRED - not established by source].`
+    },
+    {
+      id: 'fds',
+      label: 'FDS',
+      accepts: ['.docx', '.pdf'],
+      usesVerdex: true,
+      outputDesc: '[DRAFT] FDS {number}.docx + .report.json',
+      sections: [
+        'PRIORITY',
+        'FDS DURATION',
+        'SERVICE PLAN',
+        'CONCERN',
+        'SYMPTOM',
+        'SOLUTION',
+        'PARTS REQUIRED',
+        'TOOLS REQUIRED',
+        'PARTS DISPOSITION',
+        'RECOMMENDED RETESTING PROCEDURE AFTER REWORK'
+      ],
+      writaraPrompt: (name) =&gt;
+        `Writara mode: Rework the attached Factory Directed Service document (&quot;${name}&quot;) into clean, structured technical documentation. ` +
+        `Return well-structured Markdown with these exact headings where supported by the source: ` +
+        `Document Metadata (FDS Number, Product Line, Description, Duration, Priority), PRIORITY, FDS DURATION, SERVICE PLAN, ` +
+        `CONCERN, SYMPTOM, SOLUTION (with Rework Procedure steps), PARTS REQUIRED (table: Part Number | Description | Quantity), ` +
+        `TOOLS REQUIRED, PARTS DISPOSITION, and RECOMMENDED RETESTING PROCEDURE AFTER REWORK.`
+    },
+    {
+      id: 'mop',
+      label: 'MOP',
+      accepts: ['.pdf', '.docx'],
+      usesVerdex: true,
+      outputDesc: '[DRAFT] {title}.docx + .report.json',
+      sections: [
+        'General Information',
+        'Safety Considerations',
+        'Required PPE',
+        'Risk Assessment',
+        'Required Parts, Tools, and Materials',
+        'Procedure',
+        'Sign-off Details'
+      ],
+      writaraPrompt: (name) =&gt;
+        `Writara mode: Rework the attached Method of Procedure (&quot;${name}&quot;) into clean, structured technical documentation. ` +
+        `Return well-structured Markdown with these exact headings: ` +
+        `Document Metadata (Title, Document ID, Product Line), General Information, Safety Considerations, Required PPE, ` +
+        `Risk Assessment, Required Parts, Tools, and Materials, Procedure (with clear numbered steps and any WARNING!/Caution:/Note: callouts), ` +
+        `and Sign-off Details.`
+    },
+    {
+      id: 'wic',
+      label: 'WIC',
+      accepts: ['.docx', '.pdf'],
+      usesVerdex: true,
+      outputDesc: '[DRAFT] {docId}.docx + .report.json',
+      sections: [
+        'General Information',
+        'Checklist',
+        'Pre-Inspection',
+        'Pre-Startup',
+        'Unit Operational',
+        'Sign-off Details'
+      ],
+      writaraPrompt: (name) =&gt;
+        `Writara mode: Rework the attached Warranty Inspection Checklist (&quot;${name}&quot;) into clean, structured technical documentation. ` +
+        `Return well-structured Markdown with these exact headings: ` +
+        `Document Metadata (Document ID, Product), General Information (Installer, Owner, Installation Date, Equipment Received), ` +
+        `Checklist, Pre-Inspection (numbered verification steps), Pre-Startup, Unit Operational, and Sign-off Details.`
+    },
+    {
+      id: 'fillable',
+      label: 'Fillable Forms',
+      accepts: ['.pdf'],
+      usesVerdex: false,
+      outputDesc: '{stem}_fillable.pdf (Direct — bypasses Verdex)',
+      sections: [],
+      writaraPrompt: () =&gt; ''
+    }
+  ];
+
+  // ---------- Runtime State ----------
+  const state = {
+    toolIndex: 0,
+    files: [],
+    running: false,
+    stopRequested: false,
+    minimized: false,
+    useVerdex: true,
+    templatesLoaded: {},
+    logs: []
+  };
+
+  // ---------- Self-Hosted Library Loader ----------
+  const loadedLibs = {};
+  function loadScriptOnce(url, globalCheck) {
+    if (globalCheck &amp;&amp; globalCheck()) return Promise.resolve();
+    if (loadedLibs[url]) return loadedLibs[url];
+    loadedLibs[url] = new Promise((resolve, reject) =&gt; {
+      const s = document.createElement('script');
+      s.src = url;
+      s.async = true;
+      s.onload = () =&gt; resolve();
+      s.onerror = () =&gt; reject(new Error(`Failed to load self-hosted library: ${url}`));
+      document.head.appendChild(s);
+    });
+    return loadedLibs[url];
+  }
+
+  async function ensureJSZip() {
+    await loadScriptOnce(`${LIBS_BASE}/jszip.min.js`, () =&gt; typeof window.JSZip !== 'undefined');
+    return window.JSZip;
+  }
+
+  async function ensurePdfLib() {
+    await loadScriptOnce(`${LIBS_BASE}/pdf-lib.min.js`, () =&gt; typeof window.PDFLib !== 'undefined');
+    return window.PDFLib;
+  }
+
+  async function ensurePdfJs() {
+    await loadScriptOnce(`${LIBS_BASE}/pdf.min.js`, () =&gt; typeof window.pdfjsLib !== 'undefined');
+    if (window.pdfjsLib &amp;&amp; window.pdfjsLib.GlobalWorkerOptions) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = `${LIBS_BASE}/pdf.worker.min.js`;
+    }
+    return window.pdfjsLib;
+  }
+
+  // ---------- Private Local Template Store (IndexedDB, never leaves browser) ----------
+  const DB_NAME = 'fill_local_templates_v1';
+  const STORE_NAME = 'templates';
+
+  function openTemplateDB() {
+    return new Promise((resolve, reject) =&gt; {
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = () =&gt; {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME);
+      };
+      req.onsuccess = () =&gt; resolve(req.result);
+      req.onerror = () =&gt; reject(req.error);
+    });
+  }
+
+  async function saveLocalTemplate(toolId, name, arrayBuffer) {
+    const db = await openTemplateDB();
+    return new Promise((resolve, reject) =&gt; {
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      tx.objectStore(STORE_NAME).put({ name, data: arrayBuffer, savedAt: Date.now() }, toolId);
+      tx.oncomplete = () =&gt; resolve();
+      tx.onerror = () =&gt; reject(tx.error);
+    });
+  }
+
+  async function getLocalTemplate(toolId) {
+    try {
+      const db = await openTemplateDB();
+      return await new Promise((resolve, reject) =&gt; {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const req = tx.objectStore(STORE_NAME).get(toolId);
+        req.onsuccess = () =&gt; resolve(req.result || null);
+        req.onerror = () =&gt; reject(req.error);
+      });
+    } catch (_) {
+      return null;
+    }
+  }
+
+  async function clearLocalTemplate(toolId) {
+    const db = await openTemplateDB();
+    return new Promise((resolve, reject) =&gt; {
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      tx.objectStore(STORE_NAME).delete(toolId);
+      tx.oncomplete = () =&gt; resolve();
+      tx.onerror = () =&gt; reject(tx.error);
+    });
+  }
+
+  // ---------- Helpers ----------
+  const sleep = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
+
+  function timestampTag() {
+    const d = new Date();
+    const p = (n) =&gt; String(n).padStart(2, '0');
+    return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;
+  }
+
+  function hexId6() {
+    return Math.random().toString(16).slice(2, 8).padEnd(6, '0');
+  }
+
+  function sanitizeFilename(name, fallback = 'Document') {
+    const clean = String(name || '')
+      .replace(/[&lt;&gt;:&quot;/\\|?*\x00-\x1F]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 100);
+    return clean || fallback;
+  }
+
+  function fileStem(filename) {
+    return String(filename || 'Document').replace(/\.[^.]+$/, '');
+  }
+
+  function fileExt(filename) {
+    const m = String(filename || '').match(/(\.[^.]+)$/);
+    return m ? m[1].toLowerCase() : '';
+  }
+
+  function escapeXml(str) {
+    return String(str || '')
+      .replace(/&amp;/g, '&amp;amp;')
+      .replace(/&lt;/g, '&amp;lt;')
+      .replace(/&gt;/g, '&amp;gt;')
+      .replace(/&quot;/g, '&amp;quot;')
+      .replace(/'/g, '&amp;apos;');
+  }
+
+  function triggerDownload(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() =&gt; {
+      a.remove();
+      URL.revokeObjectURL(url);
+    }, 1500);
+  }
+
+  async function sha256Hex(arrayBuffer) {
+    try {
+      const hash = await crypto.subtle.digest('SHA-256', arrayBuffer);
+      return Array.from(new Uint8Array(hash))
+        .map((b) =&gt; b.toString(16).padStart(2, '0'))
+        .join('');
+    } catch (_) {
+      return '';
+    }
+  }
+
+  // ---------- Source File Text Extraction (DOCX &amp; PDF) ----------
+  async function extractDocxText(arrayBuffer) {
+    const JSZip = await ensureJSZip();
+    const zip = await JSZip.loadAsync(arrayBuffer);
+    const docXmlFile = zip.file('word/document.xml');
+    if (!docXmlFile) throw new Error('Invalid DOCX: missing word/document.xml');
+    const xmlStr = await docXmlFile.async('string');
+    const parser = new DOMParser();
+    const xmlDoc = parser.parseFromString(xmlStr, 'application/xml');
+    const paras = Array.from(xmlDoc.getElementsByTagNameNS('*', 'p'));
+    const lines = [];
+    for (const p of paras) {
+      const texts = Array.from(p.getElementsByTagNameNS('*', 't')).map((t) =&gt; t.textContent || '');
+      const line = texts.join('').trim();
+      if (line) lines.push(line);
+    }
+    return lines.join('\n');
+  }
+
+  async function extractPdfText(arrayBuffer) {
+    const pdfjsLib = await ensurePdfJs();
+    const pdf = await pdfjsLib.getDocument({ data: arrayBuffer.slice(0) }).promise;
+    const pages = [];
+    for (let i = 1; i &lt;= pdf.numPages; i++) {
+      const page = await pdf.getPage(i);
+      const tc = await page.getTextContent();
+      const text = tc.items.map((it) =&gt; it.str || '').join(' ').replace(/\s+/g, ' ').trim();
+      pages.push(`--- Page ${i} ---\n${text}`);
+    }
+    return { text: pages.join('\n\n'), numPages: pdf.numPages };
+  }
+
+  // ---------- Verdex (AWS QuickSuite) DOM Automation Engine ----------
+  function isQuickSuiteHost() {
+    return /quicksight\.aws\.amazon\.com/i.test(location.hostname);
+  }
+
+  function findChatInput() {
+    const exact = document.querySelector('textarea[data-automation-id=&quot;chat-message-input&quot;]');
+    if (exact &amp;&amp; !exact.closest(`#${PANEL_ID}`)) return exact;
+    const selectors = [
+      'textarea[placeholder*=&quot;Ask&quot; i]',
+      'textarea[placeholder*=&quot;mention&quot; i]',
+      'textarea',
+      '[contenteditable=&quot;true&quot;][role=&quot;textbox&quot;]',
+      '[contenteditable=&quot;true&quot;]'
+    ];
+    for (const sel of selectors) {
+      const els = Array.from(document.querySelectorAll(sel)).filter((el) =&gt; {
+        if (el.closest(`#${PANEL_ID}`)) return false;
+        const r = el.getBoundingClientRect();
+        return r.width &gt; 120 &amp;&amp; r.height &gt; 20;
+      });
+      if (els.length) return els[els.length - 1];
+    }
+    return null;
+  }
+
+  function findSendButton() {
+    const exact = document.querySelector('button[aria-label=&quot;Send message&quot;]');
+    if (exact &amp;&amp; !exact.closest(`#${PANEL_ID}`)) return exact;
+    const candidates = Array.from(document.querySelectorAll('button')).filter((b) =&gt; {
+      if (b.closest(`#${PANEL_ID}`)) return false;
+      const r = b.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) return false;
+      const lbl = (b.getAttribute('aria-label') || b.title || b.textContent || '').toLowerCase();
+      return /send|submit|ask/i.test(lbl) || (b.querySelector('svg') &amp;&amp; r.width &lt;= 48 &amp;&amp; r.height &lt;= 48 &amp;&amp; r.y &gt; window.innerHeight * 0.35);
+    });
+    return candidates.length ? candidates[candidates.length - 1] : null;
+  }
+
+  function findFileInput() {
+    const exact = document.querySelector('div.input-card-footer &gt; input[type=&quot;file&quot;]');
+    if (exact &amp;&amp; !exact.closest(`#${PANEL_ID}`)) return exact;
+    const inputs = Array.from(document.querySelectorAll('input[type=&quot;file&quot;]')).filter(
+      (el) =&gt; !el.closest(`#${PANEL_ID}`)
+    );
+    return inputs.length ? inputs[inputs.length - 1] : null;
+  }
+
+  function setNativeInputValue(el, value) {
+    if (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT') {
+      const proto = el.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+      const setter = Object.getOwnPropertyDescriptor(proto, 'value')?.set;
+      if (setter) setter.call(el, value);
+      else el.value = value;
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+      el.dispatchEvent(new Event('change', { bubbles: true }));
+    } else {
+      el.focus();
+      el.textContent = value;
+      el.dispatchEvent(new InputEvent('input', { bubbles: true, data: value }));
+    }
+  }
+
+  function collectAssistantMessages() {
+    // Prefer QuickSuite's live messages-container first, then generic fallbacks
+    const container = document.querySelector('div.messages-container');
+    if (container) {
+      const children = Array.from(container.children).filter((el) =&gt; {
+        if (el.closest(`#${PANEL_ID}`) || el.classList.contains('empty-state')) return false;
+        return (el.innerText || '').trim().length &gt; 40;
+      });
+      if (children.length) return children;
+    }
+    const selectors = [
+      '[data-testid*=&quot;message&quot; i]',
+      '[data-testid*=&quot;response&quot; i]',
+      '[class*=&quot;markdown&quot; i]',
+      '[class*=&quot;message&quot; i]',
+      'article'
+    ];
+    const found = [];
+    for (const sel of selectors) {
+      const els = Array.from(document.querySelectorAll(sel)).filter((el) =&gt; {
+        if (el.closest(`#${PANEL_ID}`)) return false;
+        const txt = (el.innerText || '').trim();
+        return txt.length &gt; 40;
+      });
+      if (els.length) {
+        for (const el of els) found.push(el);
+      }
+    }
+    return found;
+  }
+
+  async function sendToVerdexAndCapture(file, tool, extractedFallbackText, logFn) {
+    if (!isQuickSuiteHost()) {
+      throw new Error('Not on AWS QuickSuite chat page. Open QuickSuite Verdex chat or check &quot;Skip Verdex&quot;.');
+    }
+
+    const inputEl = findChatInput();
+    if (!inputEl) {
+      throw new Error('Could not locate Verdex chat input box on this page.');
+    }
+
+    // Snapshot existing messages before sending
+    const beforeMsgs = collectAssistantMessages();
+    const beforeLastText = beforeMsgs.length ? (beforeMsgs[beforeMsgs.length - 1].innerText || '').trim() : '';
+
+    // Step 1: Attempt native file attachment via hidden &lt;input type=&quot;file&quot;&gt;
+    let attachedFile = false;
+    let fileInput = findFileInput();
+    if (!fileInput) {
+      // Try clicking the &quot;+&quot; attach button to reveal the file input
+      const plusBtn = Array.from(document.querySelectorAll('button')).find((b) =&gt; {
+        if (b.closest(`#${PANEL_ID}`)) return false;
+        const lbl = (b.getAttribute('aria-label') || b.title || b.textContent || '').trim().toLowerCase();
+        return lbl === '+' || /attach|upload|add file/i.test(lbl);
+      });
+      if (plusBtn) {
+        plusBtn.click();
+        await sleep(400);
+        fileInput = findFileInput();
+      }
+    }
+
+    if (fileInput) {
+      try {
+        const dt = new DataTransfer();
+        dt.items.add(file);
+        fileInput.files = dt.files;
+        fileInput.dispatchEvent(new Event('change', { bubbles: true }));
+        attachedFile = true;
+        logFn(`Attached &quot;${file.name}&quot; to Verdex chat.`, 'info');
+        await sleep(900);
+      } catch (e) {
+        logFn(`File attach fallback (will inline extracted text): ${e.message}`, 'warn');
+      }
+    }
+
+    // Step 2: Compose Writara prompt
+    let promptText = tool.writaraPrompt(file.name);
+    if (!attachedFile &amp;&amp; extractedFallbackText) {
+      const clipped = extractedFallbackText.slice(0, 28000);
+      promptText += `\n\n--- SOURCE DOCUMENT CONTENT (${file.name}) ---\n${clipped}`;
+    }
+
+    setNativeInputValue(inputEl, promptText);
+    await sleep(300);
+
+    // Step 3: Trigger Send (button click or Enter key)
+    const sendBtn = findSendButton();
+    if (sendBtn &amp;&amp; !sendBtn.disabled) {
+      sendBtn.click();
+    } else {
+      inputEl.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', bubbles: true }));
+    }
+    logFn(`Sent &quot;${file.name}&quot; to Verdex (Writara mode). Waiting for response...`, 'info');
+
+    // Step 4: Poll until a new response appears and stabilizes for 3.5 seconds
+    const maxWaitMs = 180000;
+    const start = Date.now();
+    let lastSeenText = '';
+    let stableSince = 0;
+
+    while (Date.now() - start &lt; maxWaitMs) {
+      if (state.stopRequested) throw new Error('Stopped by user.');
+      await sleep(1000);
+
+      const msgs = collectAssistantMessages();
+      const latest = msgs.length ? (msgs[msgs.length - 1].innerText || '').trim() : '';
+
+      // Ignore if still identical to pre-send or our own prompt
+      if (!latest || latest === beforeLastText || latest.startsWith('Writara mode:')) continue;
+
+      if (latest !== lastSeenText) {
+        lastSeenText = latest;
+        stableSince = Date.now();
+      } else if (lastSeenText.length &gt; 80 &amp;&amp; Date.now() - stableSince &gt;= 3500) {
+        logFn(`Captured Verdex response (${lastSeenText.length.toLocaleString()} chars).`, 'ok');
+        return lastSeenText;
+      }
+    }
+
+    if (lastSeenText.length &gt; 80) {
+      logFn(`Captured Verdex response after timeout (${lastSeenText.length.toLocaleString()} chars).`, 'warn');
+      return lastSeenText;
+    }
+    throw new Error('Timed out waiting for Verdex response.');
+  }
+
+  // ---------- Structured Markdown / Text Parser ----------
+  function parseStructuredContent(rawText, tool, fallbackStem) {
+    const lines = String(rawText || '').replace(/\r\n/g, '\n').split('\n');
+    const metadata = {
+      title: fallbackStem,
+      number: '',
+      product: '[REVIEW REQUIRED - not established by source]',
+      description: '[REVIEW REQUIRED - not established by source]',
+      priority: '[REVIEW REQUIRED - not established by source]',
+      date: new Date().toLocaleDateString('en-US')
+    };
+
+    const sections = [];
+    let current = { heading: 'Overview', blocks: [] };
+    let tableBuf = [];
+
+    const flushTable = () =&gt; {
+      if (!tableBuf.length) return;
+      const rows = tableBuf
+        .filter((r) =&gt; !/^\s*\|?[\s:-]+\|[\s|:-]*$/.test(r))
+        .map((r) =&gt;
+          r
+            .replace(/^\|/, '')
+            .replace(/\|$/, '')
+            .split('|')
+            .map((c) =&gt; c.trim())
+        );
+      if (rows.length) current.blocks.push({ type: 'table', rows });
+      tableBuf = [];
+    };
+
+    for (const rawLine of lines) {
+      const line = rawLine.trim();
+      if (!line) {
+        flushTable();
+        continue;
+      }
+
+      // Extract metadata key-value pairs
+      const kv = line.match(/^(?:[-*]\s*)?\*\*?(FCN Number|SB Number|FDS Number|Document ID|Title|Product Line|Product|Description|Priority|Date|Duration|Originator)\*\*?\s*:\s*(.+)$/i);
+      if (kv) {
+        const k = kv[1].toLowerCase();
+        const v = kv[2].replace(/^\*\*|\*\*$/g, '').trim();
+        if (k.includes('number') || k === 'document id') metadata.number = v;
+        else if (k === 'title') metadata.title = v;
+        else if (k.includes('product')) metadata.product = v;
+        else if (k === 'description') metadata.description = v;
+        else if (k === 'priority') metadata.priority = v;
+        else if (k === 'date') metadata.date = v;
+      }
+
+      // Markdown table row
+      if (line.startsWith('|') &amp;&amp; line.endsWith('|')) {
+        tableBuf.push(line);
+        continue;
+      } else {
+        flushTable();
+      }
+
+      // Markdown heading
+      const hMatch = line.match(/^(#{1,3})\s+(.+)$/);
+      if (hMatch) {
+        if (current.blocks.length) sections.push(current);
+        current = { heading: hMatch[2].replace(/\*\*/g, '').trim(), level: hMatch[1].length, blocks: [] };
+        continue;
+      }
+
+      // Known uppercase section heading
+      if (tool.sections.some((s) =&gt; s.toLowerCase() === line.replace(/[:*]/g, '').toLowerCase())) {
+        if (current.blocks.length) sections.push(current);
+        current = { heading: line.replace(/[:*]/g, '').trim(), level: 1, blocks: [] };
+        continue;
+      }
+
+      // Callout detection
+      const callout = line.match(/^(WARNING!?|CAUTION:?|NOTE:?|Troubleshooting Tip:)\s*(.*)$/i);
+      if (callout) {
+        current.blocks.push({ type: 'callout', label: callout[1].toUpperCase(), text: callout[2] });
+        continue;
+      }
+
+      // Bullet or numbered step
+      const numMatch = line.match(/^(\d+)[.)]\s+(.+)$/);
+      if (numMatch) {
+        current.blocks.push({ type: 'step', num: numMatch[1], text: numMatch[2].replace(/\*\*/g, '') });
+        continue;
+      }
+      const bulMatch = line.match(/^[-*•]\s+(.+)$/);
+      if (bulMatch) {
+        current.blocks.push({ type: 'bullet', text: bulMatch[1].replace(/\*\*/g, '') });
+        continue;
+      }
+
+      current.blocks.push({ type: 'para', text: line.replace(/\*\*/g, '') });
+    }
+    flushTable();
+    if (current.blocks.length) sections.push(current);
+
+    return { metadata, sections };
+  }
+
+  // ---------- Clean OpenXML (.docx) Builder ----------
+  function buildParagraphXml(text, opts = {}) {
+    const color = opts.color ? `&lt;w:color w:val=&quot;${opts.color}&quot;/&gt;` : '';
+    const bold = opts.bold ? '&lt;w:b/&gt;' : '';
+    const sz = opts.sz ? `&lt;w:sz w:val=&quot;${opts.sz}&quot;/&gt;&lt;w:szCs w:val=&quot;${opts.sz}&quot;/&gt;` : '&lt;w:sz w:val=&quot;22&quot;/&gt;&lt;w:szCs w:val=&quot;22&quot;/&gt;';
+    const align = opts.align ? `&lt;w:jc w:val=&quot;${opts.align}&quot;/&gt;` : '';
+    const space = `&lt;w:spacing w:before=&quot;${opts.before || 60}&quot; w:after=&quot;${opts.after || 100}&quot; w:line=&quot;276&quot; w:lineRule=&quot;auto&quot;/&gt;`;
+    const pStyle = opts.style ? `&lt;w:pStyle w:val=&quot;${opts.style}&quot;/&gt;` : '';
+    const prefix = opts.prefix
+      ? `&lt;w:r&gt;&lt;w:rPr&gt;&lt;w:b/&gt;${opts.prefixColor ? `&lt;w:color w:val=&quot;${opts.prefixColor}&quot;/&gt;` : ''}${sz}&lt;/w:rPr&gt;&lt;w:t xml:space=&quot;preserve&quot;&gt;${escapeXml(opts.prefix)} &lt;/w:t&gt;&lt;/w:r&gt;`
+      : '';
+    return `&lt;w:p&gt;&lt;w:pPr&gt;${pStyle}${align}${space}&lt;/w:pPr&gt;${prefix}&lt;w:r&gt;&lt;w:rPr&gt;${bold}${color}${sz}&lt;/w:rPr&gt;&lt;w:t xml:space=&quot;preserve&quot;&gt;${escapeXml(text)}&lt;/w:t&gt;&lt;/w:r&gt;&lt;/w:p&gt;`;
+  }
+
+  function buildTableXml(rows) {
+    if (!rows || !rows.length) return '';
+    const colCount = Math.max(...rows.map((r) =&gt; r.length));
+    const colW = Math.floor(9360 / Math.max(colCount, 1));
+    const grid = Array.from({ length: colCount }, () =&gt; `&lt;w:gridCol w:w=&quot;${colW}&quot;/&gt;`).join('');
+    const trs = rows
+      .map((row, rIdx) =&gt; {
+        const isHeader = rIdx === 0;
+        const shd = isHeader ? '&lt;w:shd w:val=&quot;clear&quot; w:color=&quot;auto&quot; w:fill=&quot;1E293B&quot;/&gt;' : rIdx % 2 === 1 ? '&lt;w:shd w:val=&quot;clear&quot; w:color=&quot;auto&quot; w:fill=&quot;F8FAFC&quot;/&gt;' : '';
+        const textColor = isHeader ? 'FFFFFF' : '0F172A';
+        const cells = Array.from({ length: colCount }, (_, cIdx) =&gt; {
+          const val = row[cIdx] || '';
+          return `&lt;w:tc&gt;&lt;w:tcPr&gt;&lt;w:tcW w:w=&quot;${colW}&quot; w:type=&quot;dxa&quot;/&gt;${shd}&lt;w:tcMar&gt;&lt;w:top w:w=&quot;80&quot; w:type=&quot;dxa&quot;/&gt;&lt;w:bottom w:w=&quot;80&quot; w:type=&quot;dxa&quot;/&gt;&lt;w:left w:w=&quot;120&quot; w:type=&quot;dxa&quot;/&gt;&lt;w:right w:w=&quot;120&quot; w:type=&quot;dxa&quot;/&gt;&lt;/w:tcMar&gt;&lt;/w:tcPr&gt;${buildParagraphXml(val, { bold: isHeader, color: textColor, sz: 20, before: 20, after: 20 })}&lt;/w:tc&gt;`;
+        }).join('');
+        return `&lt;w:tr&gt;${isHeader ? '&lt;w:trPr&gt;&lt;w:tblHeader/&gt;&lt;w:cantSplit/&gt;&lt;/w:trPr&gt;' : '&lt;w:trPr&gt;&lt;w:cantSplit/&gt;&lt;/w:trPr&gt;'}${cells}&lt;/w:tr&gt;`;
+      })
+      .join('');
+    return `&lt;w:tbl&gt;&lt;w:tblPr&gt;&lt;w:tblW w:w=&quot;9360&quot; w:type=&quot;dxa&quot;/&gt;&lt;w:tblBorders&gt;&lt;w:top w:val=&quot;single&quot; w:sz=&quot;4&quot; w:space=&quot;0&quot; w:color=&quot;CBD5E1&quot;/&gt;&lt;w:left w:val=&quot;single&quot; w:sz=&quot;4&quot; w:space=&quot;0&quot; w:color=&quot;CBD5E1&quot;/&gt;&lt;w:bottom w:val=&quot;single&quot; w:sz=&quot;4&quot; w:space=&quot;0&quot; w:color=&quot;CBD5E1&quot;/&gt;&lt;w:right w:val=&quot;single&quot; w:sz=&quot;4&quot; w:space=&quot;0&quot; w:color=&quot;CBD5E1&quot;/&gt;&lt;w:insideH w:val=&quot;single&quot; w:sz=&quot;4&quot; w:space=&quot;0&quot; w:color=&quot;CBD5E1&quot;/&gt;&lt;w:insideV w:val=&quot;single&quot; w:sz=&quot;4&quot; w:space=&quot;0&quot; w:color=&quot;CBD5E1&quot;/&gt;&lt;/w:tblBorders&gt;&lt;/w:tblPr&gt;&lt;w:tblGrid&gt;${grid}&lt;/w:tblGrid&gt;${trs}&lt;/w:tbl&gt;`;
+  }
+
+  function buildBodyXml(parsed, tool) {
+    const parts = [];
+    const docLabel = tool.label.toUpperCase();
+    const titleLine = parsed.metadata.number ? `${docLabel} ${parsed.metadata.number}` : `${docLabel} — ${parsed.metadata.title}`;
+    parts.push(buildParagraphXml('DRAFT FOR TECHNICAL REVIEW', { bold: true, color: 'FE5B1B', sz: 22, align: 'center', before: 0, after: 80 }));
+    parts.push(buildParagraphXml(titleLine, { bold: true, color: '0F172A', sz: 32, align: 'center', before: 40, after: 160 }));
+
+    // Metadata table
+    parts.push(
+      buildTableXml([
+        ['Field', 'Value'],
+        ['Document Type', tool.label],
+        ['Product Line', parsed.metadata.product],
+        ['Description / Title', parsed.metadata.description !== '[REVIEW REQUIRED - not established by source]' ? parsed.metadata.description : parsed.metadata.title],
+        ['Priority', parsed.metadata.priority],
+        ['Date', parsed.metadata.date]
+      ])
+    );
+    parts.push(buildParagraphXml('', { before: 40, after: 40 }));
+
+    const useStepTable = tool.id === 'mop' || tool.id === 'wic';
+
+    for (const sec of parsed.sections) {
+      const isOrange = /affected customer|service procedure|rework procedure/i.test(sec.heading);
+      parts.push(
+        buildParagraphXml(sec.heading, {
+          bold: true,
+          color: isOrange ? 'FE5B1B' : '0F172A',
+          sz: sec.level === 2 ? 24 : 26,
+          before: 180,
+          after: 80
+        })
+      );
+
+      let stepRows = [];
+      const flushSteps = () =&gt; {
+        if (!stepRows.length) return;
+        parts.push(buildTableXml([['Step', 'Action / Instruction', 'Done'], ...stepRows]));
+        stepRows = [];
+      };
+
+      for (const blk of sec.blocks) {
+        if (blk.type === 'step' &amp;&amp; useStepTable) {
+          stepRows.push([blk.num, blk.text, '']);
+          continue;
+        }
+        flushSteps();
+        if (blk.type === 'table') {
+          parts.push(buildTableXml(blk.rows));
+        } else if (blk.type === 'callout') {
+          const cColor = /WARNING/i.test(blk.label) ? 'DC2626' : /CAUTION/i.test(blk.label) ? 'EA580C' : '0F172A';
+          parts.push(buildParagraphXml(blk.text, { prefix: blk.label, prefixColor: cColor, before: 80, after: 80 }));
+        } else if (blk.type === 'bullet') {
+          parts.push(buildParagraphXml(`•  ${blk.text}`, { before: 40, after: 40 }));
+        } else if (blk.type === 'step') {
+          parts.push(buildParagraphXml(`${blk.num}.  ${blk.text}`, { before: 40, after: 60 }));
+        } else {
+          parts.push(buildParagraphXml(blk.text, { before: 40, after: 80 }));
+        }
+      }
+      flushSteps();
+    }
+
+    return parts.join('');
+  }
+
+  async function buildDocxBlob(parsed, tool) {
+    const JSZip = await ensureJSZip();
+    const localTpl = await getLocalTemplate(tool.id);
+    const bodyXml = buildBodyXml(parsed, tool);
+
+    if (localTpl &amp;&amp; localTpl.data) {
+      // Inject into user's locally cached template (preserves corporate headers/footers/styles privately)
+      const zip = await JSZip.loadAsync(localTpl.data.slice(0));
+      const docFile = zip.file('word/document.xml');
+      if (docFile) {
+        let xml = await docFile.async('string');
+        const sectMatch = xml.match(/(&lt;w:sectPr[\s\S]*?&lt;\/w:sectPr&gt;)/);
+        const sectPr = sectMatch ? sectMatch[1] : '';
+        xml = xml.replace(/&lt;w:body&gt;[\s\S]*&lt;\/w:body&gt;/, `&lt;w:body&gt;${bodyXml}${sectPr}&lt;/w:body&gt;`);
+        zip.file('word/document.xml', xml);
+        // Convert .dotx content-type to .docx if needed
+        const ctFile = zip.file('[Content_Types].xml');
+        if (ctFile) {
+          const ct = (await ctFile.async('string')).replace(
+            'wordprocessingml.template.main+xml',
+            'wordprocessingml.document.main+xml'
+          );
+          zip.file('[Content_Types].xml', ct);
+        }
+        return await zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+      }
+    }
+
+    // Built-in clean generic .docx (100% sanitized, zero proprietary data)
+    const zip = new JSZip();
+    zip.file(
+      '[Content_Types].xml',
+      `&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?&gt;` +
+        `&lt;Types xmlns=&quot;http://schemas.openxmlformats.org/package/2006/content-types&quot;&gt;` +
+        `&lt;Default Extension=&quot;rels&quot; ContentType=&quot;application/vnd.openxmlformats-package.relationships+xml&quot;/&gt;` +
+        `&lt;Default Extension=&quot;xml&quot; ContentType=&quot;application/xml&quot;/&gt;` +
+        `&lt;Override PartName=&quot;/word/document.xml&quot; ContentType=&quot;application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml&quot;/&gt;` +
+        `&lt;/Types&gt;`
+    );
+    zip.file(
+      '_rels/.rels',
+      `&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?&gt;` +
+        `&lt;Relationships xmlns=&quot;http://schemas.openxmlformats.org/package/2006/relationships&quot;&gt;` +
+        `&lt;Relationship Id=&quot;rId1&quot; Type=&quot;http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument&quot; Target=&quot;word/document.xml&quot;/&gt;` +
+        `&lt;/Relationships&gt;`
+    );
+    zip.file(
+      'word/document.xml',
+      `&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;yes&quot;?&gt;` +
+        `&lt;w:document xmlns:w=&quot;http://schemas.openxmlformats.org/wordprocessingml/2006/main&quot;&gt;` +
+        `&lt;w:body&gt;${bodyXml}&lt;w:sectPr&gt;&lt;w:pgSz w:w=&quot;12240&quot; w:h=&quot;15840&quot;/&gt;&lt;w:pgMar w:top=&quot;1080&quot; w:right=&quot;1080&quot; w:bottom=&quot;1080&quot; w:left=&quot;1080&quot;/&gt;&lt;/w:sectPr&gt;&lt;/w:body&gt;` +
+        `&lt;/w:document&gt;`
+    );
+    return await zip.generateAsync({
+      type: 'blob',
+      mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+    });
+  }
+
+  function resolveOutputNames(tool, file, parsed) {
+    const stem = sanitizeFilename(fileStem(file.name), tool.id.toUpperCase());
+    const ts = `${timestampTag()}_${hexId6()}`;
+    if (tool.id === 'fcn' || tool.id === 'sb') {
+      const base = `${stem}_REVIEW_DRAFT_${ts}`;
+      return { docx: `${base}.docx`, report: `${base}.report.json` };
+    }
+    if (tool.id === 'fds') {
+      const num = parsed.metadata.number ? sanitizeFilename(parsed.metadata.number, stem) : `REVIEW REQUIRED - ${stem}`;
+      const base = `[DRAFT] FDS ${num}`;
+      return { docx: `${base}.docx`, report: `${base}.report.json` };
+    }
+    if (tool.id === 'mop') {
+      const title = sanitizeFilename(parsed.metadata.title || stem, stem);
+      const base = `[DRAFT] ${title}`;
+      return { docx: `${base}.docx`, report: `${base}.report.json` };
+    }
+    if (tool.id === 'wic') {
+      const docId = stem.replace(/^\[DRAFT\]\s*/i, '').replace(/(_Rev[A-Z0-9]+|_ERC)$/i, '').trim() || stem;
+      const base = `[DRAFT] ${docId}`;
+      return { docx: `${base}.docx`, report: `${base}.report.json` };
+    }
+    return { docx: `${stem}_Reworked.docx`, report: `${stem}_Reworked.report.json` };
+  }
+
+  // ---------- Fillable Forms PDF Converter (Direct, Bypasses Verdex) ----------
+  async function convertToFillablePdf(file, logFn) {
+    const PDFLib = await ensurePdfLib();
+    const pdfjsLib = await ensurePdfJs();
+    const arrayBuffer = await file.arrayBuffer();
+
+    const pdfJsDoc = await pdfjsLib.getDocument({ data: arrayBuffer.slice(0) }).promise;
+    const pdfDoc = await PDFLib.PDFDocument.load(arrayBuffer.slice(0), { ignoreEncryption: true });
+    const form = pdfDoc.getForm();
+    const pages = pdfDoc.getPages();
+
+    const fillBlue = PDFLib.rgb(0.7, 0.84, 0.96);
+    const borderBlue = PDFLib.rgb(0.64, 0.79, 0.93);
+    const textBlack = PDFLib.rgb(0, 0, 0);
+
+    let fieldIdx = 0;
+    let textCount = 0;
+    let checkCount = 0;
+
+    for (let p = 0; p &lt; pdfJsDoc.numPages; p++) {
+      if (state.stopRequested) throw new Error('Stopped by user.');
+      const jsPage = await pdfJsDoc.getPage(p + 1);
+      const tc = await jsPage.getTextContent();
+      const pdfPage = pages[p];
+      const { width: pageW, height: pageH } = pdfPage.getSize();
+      const placed = [];
+
+      const overlaps = (x, y, w, h) =&gt;
+        placed.some((r) =&gt; !(x + w &lt; r.x || x &gt; r.x + r.w || y + h &lt; r.y || y &gt; r.y + r.h));
+
+      for (const item of tc.items) {
+        const str = (item.str || '').trim();
+        if (!str) continue;
+        const tx = item.transform;
+        const x = tx[4];
+        const y = tx[5];
+        const w = Math.max(item.width || 20, 10);
+        const h = Math.max(Math.abs(tx[3]) || 11, 10);
+
+        // 1. Underscore / blank line runs -&gt; transparent text field
+        if (/^[_-]{5,}$/.test(str)) {
+          const fw = Math.min(Math.max(w, 60), pageW - x - 24);
+          const fh = Math.max(h + 4, 14);
+          if (fw &gt;= 40 &amp;&amp; !overlaps(x, y - 2, fw, fh)) {
+            fieldIdx++;
+            const tf = form.createTextField(`fill_line_p${p + 1}_${fieldIdx}`);
+            tf.addToPage(pdfPage, { x, y: Math.max(4, y - 2), width: fw, height: fh, borderWidth: 0, textColor: textBlack });
+            placed.push({ x, y: y - 2, w: fw, h: fh });
+            textCount++;
+          }
+          continue;
+        }
+
+        // 2. Choice checkboxes (Yes / No / Pass / Fail / Done / ☐)
+        if (/^(yes|no|pass|fail|done|☐)$/i.test(str)) {
+          const cx = str === '☐' ? x : x + w + 5;
+          const cy = Math.max(4, y - 1);
+          const sz = 11;
+          if (cx + sz &lt; pageW - 12 &amp;&amp; !overlaps(cx, cy, sz, sz)) {
+            fieldIdx++;
+            const cb = form.createCheckBox(`fill_chk_p${p + 1}_${fieldIdx}`);
+            cb.addToPage(pdfPage, {
+              x: cx,
+              y: cy,
+              width: sz,
+              height: sz,
+              backgroundColor: fillBlue,
+              borderColor: borderBlue,
+              borderWidth: 0.5,
+              textColor: textBlack
+            });
+            placed.push({ x: cx, y: cy, w: sz, h: sz });
+            checkCount++;
+          }
+          continue;
+        }
+
+        // 3. Labeled fields (Name:, Date:, Signature:, Service Request:, Company:, Phone:, Comments:)
+        if (/(signature|signed|date|time|name|company|phone|service request|comments|remarks|notes)\s*:$/i.test(str)) {
+          const isMulti = /(comments|remarks|notes)\s*:$/i.test(str);
+          const fx = isMulti ? x : x + w + 6;
+          const fw = Math.min(isMulti ? pageW - x - 36 : 165, pageW - fx - 24);
+          const fh = isMulti ? 46 : 16;
+          const fy = isMulti ? Math.max(12, y - fh - 4) : Math.max(4, y - 2);
+          if (fw &gt;= 45 &amp;&amp; !overlaps(fx, fy, fw, fh)) {
+            fieldIdx++;
+            const tf = form.createTextField(`fill_lbl_p${p + 1}_${fieldIdx}`);
+            if (isMulti) tf.enableMultiline();
+            tf.addToPage(pdfPage, {
+              x: fx,
+              y: fy,
+              width: fw,
+              height: fh,
+              backgroundColor: fillBlue,
+              borderColor: borderBlue,
+              borderWidth: 0.25,
+              textColor: textBlack
+            });
+            placed.push({ x: fx, y: fy, w: fw, h: fh });
+            textCount++;
+          }
+        }
+      }
+    }
+
+    const outBytes = await pdfDoc.save();
+    const outName = `${sanitizeFilename(fileStem(file.name), 'Form')}_fillable.pdf`;
+    logFn(`Created &quot;${outName}&quot; (${textCount} text fields, ${checkCount} checkboxes).`, 'ok');
+    return { blob: new Blob([outBytes], { type: 'application/pdf' }), filename: outName, textCount, checkCount };
+  }
+
+  // ---------- Build High-Contrast Daylight Modern UI (ePilot Style) ----------
+  const panel = document.createElement('div');
+  panel.id = PANEL_ID;
+  panel.style.cssText = [
+    'position:fixed', 'top:16px', 'right:16px', 'width:392px', 'max-height:88vh',
+    'display:flex', 'flex-direction:column', 'background:#ffffff', 'color:#0f172a',
+    'color-scheme:light', 'border:1px solid #cbd5e1', 'border-radius:14px',
+    'box-shadow:0 18px 46px rgba(15,23,42,0.18),0 2px 8px rgba(15,23,42,0.08)',
+    'z-index:2147483647',
+    'font-family:-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,sans-serif',
+    'font-size:12.5px', 'overflow:hidden'
+  ].join(';');
+
+  panel.innerHTML = `
+    &lt;style&gt;
+      #${PANEL_ID} *{box-sizing:border-box;}
+      #${PANEL_ID} button{transition:background 0.15s,opacity 0.15s;font-family:inherit;cursor:pointer;}
+      #${PANEL_ID} button:not(:disabled):hover{filter:brightness(0.96);}
+      #${PANEL_ID} button:disabled{opacity:0.5;cursor:not-allowed;}
+      #${PANEL_ID} .hdr{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#f8fafc;cursor:move;user-select:none;}
+      #${PANEL_ID} .hdr-left{display:flex;align-items:center;gap:8px;}
+      #${PANEL_ID} .badge{background:#2563eb;color:#fff;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;}
+      #${PANEL_ID} .hdr-btns{display:flex;gap:5px;}
+      #${PANEL_ID} .icon-btn{background:rgba(255,255,255,0.12);border:none;color:#f8fafc;border-radius:6px;width:24px;height:24px;font-size:12px;display:flex;align-items:center;justify-content:center;}
+      #${PANEL_ID} .body{padding:12px 14px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;}
+      #${PANEL_ID} .row{display:flex;align-items:center;gap:8px;}
+      #${PANEL_ID} select{width:100%;padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;color:#0f172a;font-weight:600;font-size:12.5px;}
+      #${PANEL_ID} .dropzone{border:1.5px dashed #94a3b8;background:#f8fafc;border-radius:10px;padding:12px;text-align:center;color:#475569;cursor:pointer;}
+      #${PANEL_ID} .dropzone.drag{border-color:#2563eb;background:#eff6ff;color:#1d4ed8;}
+      #${PANEL_ID} .pill{font-size:11px;padding:3px 8px;border-radius:6px;background:#f1f5f9;color:#334155;border:1px solid #e2e8f0;}
+      #${PANEL_ID} .primary{background:linear-gradient(180deg,#2563eb 0%,#1d4ed8 100%);color:#fff;border:none;border-radius:8px;padding:9px 14px;font-weight:700;font-size:12.5px;flex:1;}
+      #${PANEL_ID} .secondary{background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1;border-radius:8px;padding:7px 10px;font-weight:600;font-size:11.5px;}
+      #${PANEL_ID} .danger{background:#fee2e2;color:#b91c1c;border:1px solid #fecaca;border-radius:8px;padding:9px 12px;font-weight:700;font-size:12px;}
+      #${PANEL_ID} .prog-wrap{height:6px;background:#e2e8f0;border-radius:999px;overflow:hidden;}
+      #${PANEL_ID} .prog-bar{height:100%;width:0%;background:#2563eb;transition:width 0.2s;}
+      #${PANEL_ID} .log{background:#0f172a;color:#e2e8f0;border-radius:8px;padding:8px 10px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;height:130px;overflow-y:auto;line-height:1.45;}
+      #${PANEL_ID} .log-ok{color:#4ade80;}
+      #${PANEL_ID} .log-warn{color:#fbbf24;}
+      #${PANEL_ID} .log-err{color:#f87171;}
+      #${PANEL_ID} .log-info{color:#93c5fd;}
+    &lt;/style&gt;
+    &lt;div class=&quot;hdr&quot; id=&quot;fill-hdr&quot; title=&quot;Drag to move · Double-click to minimize/restore&quot;&gt;
+      &lt;div class=&quot;hdr-left&quot;&gt;
+        &lt;span style=&quot;font-size:15px;&quot;&gt;&amp;#128196;&lt;/span&gt;
+        &lt;b style=&quot;font-size:14px;letter-spacing:0.4px;&quot;&gt;FILL&lt;/b&gt;
+        &lt;span class=&quot;badge&quot;&gt;v${VERSION}&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;hdr-btns&quot;&gt;
+        &lt;button class=&quot;icon-btn&quot; id=&quot;fill-update&quot; title=&quot;Check for updates&quot;&gt;&amp;#8635;&lt;/button&gt;
+        &lt;button class=&quot;icon-btn&quot; id=&quot;fill-min&quot; title=&quot;Minimize / Restore&quot;&gt;&amp;minus;&lt;/button&gt;
+        &lt;button class=&quot;icon-btn&quot; id=&quot;fill-close&quot; title=&quot;Close&quot;&gt;&amp;times;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;body&quot; id=&quot;fill-body&quot;&gt;
+      &lt;div&gt;
+        &lt;div style=&quot;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px;&quot;&gt;TOOL SELECTOR (scroll wheel supported)&lt;/div&gt;
+        &lt;select id=&quot;fill-tool&quot;&gt;&lt;/select&gt;
+        &lt;div id=&quot;fill-tool-meta&quot; style=&quot;font-size:11px;color:#64748b;margin-top:4px;&quot;&gt;&lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;row&quot; id=&quot;fill-verdex-row&quot; style=&quot;justify-content:space-between;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:7px 10px;&quot;&gt;
+        &lt;label style=&quot;display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:600;color:#1e293b;&quot;&gt;
+          &lt;input type=&quot;checkbox&quot; id=&quot;fill-use-verdex&quot; checked /&gt;
+          Verdex (Writara) Pre-Processing
+        &lt;/label&gt;
+        &lt;span id=&quot;fill-host-badge&quot; class=&quot;pill&quot;&gt;&lt;/span&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;row&quot; id=&quot;fill-tpl-row&quot; style=&quot;justify-content:space-between;&quot;&gt;
+        &lt;span id=&quot;fill-tpl-status&quot; style=&quot;font-size:11px;color:#475569;&quot;&gt;Template: Built-in Generic&lt;/span&gt;
+        &lt;div class=&quot;row&quot; style=&quot;gap:5px;&quot;&gt;
+          &lt;button class=&quot;secondary&quot; id=&quot;fill-tpl-load&quot; title=&quot;Cache your local .docx/.dotx template privately in this browser&quot;&gt;Load Template&lt;/button&gt;
+          &lt;button class=&quot;secondary&quot; id=&quot;fill-tpl-clear&quot; style=&quot;display:none;&quot; title=&quot;Remove cached local template&quot;&gt;Clear&lt;/button&gt;
+          &lt;input type=&quot;file&quot; id=&quot;fill-tpl-input&quot; accept=&quot;.docx,.dotx&quot; style=&quot;display:none;&quot; /&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;dropzone&quot; id=&quot;fill-drop&quot;&gt;
+        &lt;div style=&quot;font-weight:700;color:#0f172a;&quot;&gt;Drop files here or click to browse&lt;/div&gt;
+        &lt;div id=&quot;fill-drop-sub&quot; style=&quot;font-size:11px;margin-top:2px;&quot;&gt;Accepted: .pdf, .docx&lt;/div&gt;
+        &lt;input type=&quot;file&quot; id=&quot;fill-file-input&quot; multiple style=&quot;display:none;&quot; /&gt;
+      &lt;/div&gt;
+
+      &lt;div id=&quot;fill-file-list&quot; style=&quot;font-size:11.5px;color:#334155;max-height:66px;overflow-y:auto;&quot;&gt;&lt;/div&gt;
+
+      &lt;div class=&quot;row&quot;&gt;
+        &lt;button class=&quot;primary&quot; id=&quot;fill-run&quot;&gt;&amp;#9654; Run Pipeline&lt;/button&gt;
+        &lt;button class=&quot;danger&quot; id=&quot;fill-stop&quot; disabled&gt;Stop&lt;/button&gt;
+        &lt;button class=&quot;secondary&quot; id=&quot;fill-clear&quot;&gt;Clear&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;prog-wrap&quot;&gt;&lt;div class=&quot;prog-bar&quot; id=&quot;fill-prog&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;log&quot; id=&quot;fill-log&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  `;
+  document.body.appendChild(panel);
+
+  // ---------- UI Wiring ----------
+  const elHdr = panel.querySelector('#fill-hdr');
+  const elBody = panel.querySelector('#fill-body');
+  const elTool = panel.querySelector('#fill-tool');
+  const elToolMeta = panel.querySelector('#fill-tool-meta');
+  const elVerdexRow = panel.querySelector('#fill-verdex-row');
+  const elUseVerdex = panel.querySelector('#fill-use-verdex');
+  const elHostBadge = panel.querySelector('#fill-host-badge');
+  const elTplRow = panel.querySelector('#fill-tpl-row');
+  const elTplStatus = panel.querySelector('#fill-tpl-status');
+  const elTplLoad = panel.querySelector('#fill-tpl-load');
+  const elTplClear = panel.querySelector('#fill-tpl-clear');
+  const elTplInput = panel.querySelector('#fill-tpl-input');
+  const elDrop = panel.querySelector('#fill-drop');
+  const elDropSub = panel.querySelector('#fill-drop-sub');
+  const elFileInput = panel.querySelector('#fill-file-input');
+  const elFileList = panel.querySelector('#fill-file-list');
+  const elRun = panel.querySelector('#fill-run');
+  const elStop = panel.querySelector('#fill-stop');
+  const elClear = panel.querySelector('#fill-clear');
+  const elProg = panel.querySelector('#fill-prog');
+  const elLog = panel.querySelector('#fill-log');
+
+  TOOLS.forEach((t, i) =&gt; {
+    const opt = document.createElement('option');
+    opt.value = String(i);
+    opt.textContent = t.label;
+    elTool.appendChild(opt);
+  });
+
+  function log(msg, level = 'info') {
+    const ts = new Date().toLocaleTimeString([], { hour12: false });
+    const div = document.createElement('div');
+    div.className = `log-${level}`;
+    div.textContent = `[${ts}] ${msg}`;
+    elLog.appendChild(div);
+    elLog.scrollTop = elLog.scrollHeight;
+  }
+
+  function setProgress(pct) {
+    elProg.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+  }
+
+  async function refreshToolUI() {
+    const tool = TOOLS[state.toolIndex];
+    elTool.value = String(state.toolIndex);
+    elToolMeta.textContent = `Output: ${tool.outputDesc}`;
+    elDropSub.textContent = `Accepted: ${tool.accepts.join(', ')}`;
+    elFileInput.accept = tool.accepts.join(',');
+    elVerdexRow.style.display = tool.usesVerdex ? 'flex' : 'none';
+    elTplRow.style.display = tool.usesVerdex ? 'flex' : 'none';
+    elHostBadge.textContent = isQuickSuiteHost() ? 'QuickSuite OK' : 'Offline Mode';
+    elHostBadge.style.color = isQuickSuiteHost() ? '#15803d' : '#b45309';
+
+    if (tool.usesVerdex) {
+      const cached = await getLocalTemplate(tool.id);
+      if (cached &amp;&amp; cached.name) {
+        elTplStatus.textContent = `Template: ${cached.name} (local)`;
+        elTplClear.style.display = 'inline-block';
+      } else {
+        elTplStatus.textContent = 'Template: Built-in Generic';
+        elTplClear.style.display = 'none';
+      }
+    }
+  }
+
+  function renderFileList() {
+    if (!state.files.length) {
+      elFileList.innerHTML = '&lt;span style=&quot;color:#94a3b8;&quot;&gt;No files queued.&lt;/span&gt;';
+      return;
+    }
+    elFileList.innerHTML = state.files
+      .map((f, i) =&gt; `&lt;div&gt;${i + 1}. &lt;b&gt;${escapeXml(f.name)}&lt;/b&gt; (${(f.size / 1024).toFixed(1)} KB)&lt;/div&gt;`)
+      .join('');
+  }
+
+  function queueFiles(fileList) {
+    const tool = TOOLS[state.toolIndex];
+    const added = [];
+    for (const f of Array.from(fileList || [])) {
+      if (f.name.startsWith('~$')) continue;
+      if (!tool.accepts.includes(fileExt(f.name))) {
+        log(`Skipped &quot;${f.name}&quot; (expected ${tool.accepts.join(', ')}).`, 'warn');
+        continue;
+      }
+      state.files.push(f);
+      added.push(f.name);
+    }
+    if (added.length) log(`Queued ${added.length} file(s) for ${tool.label}.`, 'info');
+    renderFileList();
+  }
+
+  // Tool selector + mouse wheel support
+  elTool.addEventListener('change', () =&gt; {
+    state.toolIndex = Number(elTool.value) || 0;
+    state.files = [];
+    renderFileList();
+    refreshToolUI();
+  });
+  elTool.addEventListener('wheel', (e) =&gt; {
+    e.preventDefault();
+    if (state.running) return;
+    const dir = e.deltaY &gt; 0 ? 1 : -1;
+    state.toolIndex = (state.toolIndex + dir + TOOLS.length) % TOOLS.length;
+    state.files = [];
+    renderFileList();
+    refreshToolUI();
+  });
+
+  elUseVerdex.addEventListener('change', () =&gt; {
+    state.useVerdex = elUseVerdex.checked;
+  });
+
+  // Local private template cache
+  elTplLoad.addEventListener('click', () =&gt; elTplInput.click());
+  elTplInput.addEventListener('change', async () =&gt; {
+    const f = elTplInput.files &amp;&amp; elTplInput.files[0];
+    if (!f) return;
+    const tool = TOOLS[state.toolIndex];
+    const buf = await f.arrayBuffer();
+    await saveLocalTemplate(tool.id, f.name, buf);
+    log(`Cached local template &quot;${f.name}&quot; for ${tool.label} (browser-only IndexedDB).`, 'ok');
+    elTplInput.value = '';
+    refreshToolUI();
+  });
+  elTplClear.addEventListener('click', async () =&gt; {
+    const tool = TOOLS[state.toolIndex];
+    await clearLocalTemplate(tool.id);
+    log(`Cleared local template for ${tool.label}.`, 'info');
+    refreshToolUI();
+  });
+
+  // Drag &amp; drop + click file picker
+  elDrop.addEventListener('click', () =&gt; elFileInput.click());
+  elFileInput.addEventListener('change', () =&gt; {
+    queueFiles(elFileInput.files);
+    elFileInput.value = '';
+  });
+  elDrop.addEventListener('dragover', (e) =&gt; {
+    e.preventDefault();
+    elDrop.classList.add('drag');
+  });
+  elDrop.addEventListener('dragleave', () =&gt; elDrop.classList.remove('drag'));
+  elDrop.addEventListener('drop', (e) =&gt; {
+    e.preventDefault();
+    elDrop.classList.remove('drag');
+    queueFiles(e.dataTransfer.files);
+  });
+
+  // Draggable header + double-click minimize/restore
+  let dragStart = null;
+  elHdr.addEventListener('mousedown', (e) =&gt; {
+    if (e.target.closest('button')) return;
+    const r = panel.getBoundingClientRect();
+    dragStart = { dx: e.clientX - r.left, dy: e.clientY - r.top };
+  });
+  window.addEventListener('mousemove', (e) =&gt; {
+    if (!dragStart) return;
+    panel.style.right = 'auto';
+    panel.style.left = `${Math.max(4, Math.min(window.innerWidth - 80, e.clientX - dragStart.dx))}px`;
+    panel.style.top = `${Math.max(4, Math.min(window.innerHeight - 40, e.clientY - dragStart.dy))}px`;
+  });
+  window.addEventListener('mouseup', () =&gt; { dragStart = null; });
+
+  const toggleMin = () =&gt; {
+    state.minimized = !state.minimized;
+    elBody.style.display = state.minimized ? 'none' : 'flex';
+  };
+  elHdr.addEventListener('dblclick', (e) =&gt; { if (!e.target.closest('button')) toggleMin(); });
+  panel.querySelector('#fill-min').addEventListener('click', toggleMin);
+  panel.querySelector('#fill-close').addEventListener('click', () =&gt; {
+    state.stopRequested = true;
+    panel.remove();
+  });
+
+  // 1-click update check
+  panel.querySelector('#fill-update').addEventListener('click', async () =&gt; {
+    log('Checking for FILL updates...', 'info');
+    try {
+      const res = await fetch(`${LIVE_VERSION_URL}?t=${Date.now()}`);
+      const data = await res.json();
+      if (data.version &amp;&amp; data.version !== VERSION) {
+        log(`New version v${data.version} available! Reloading...`, 'ok');
+        const s = document.createElement('script');
+        s.src = `${LIVE_SCRIPT_URL}?t=${Date.now()}`;
+        document.head.appendChild(s);
+      } else {
+        log(`FILL v${VERSION} is up to date.`, 'ok');
+      }
+    } catch (e) {
+      log(`Update check failed: ${e.message}`, 'warn');
+    }
+  });
+
+  elClear.addEventListener('click', () =&gt; {
+    state.files = [];
+    renderFileList();
+    setProgress(0);
+    log('Cleared file queue.', 'info');
+  });
+
+  elStop.addEventListener('click', () =&gt; {
+    state.stopRequested = true;
+    log('Stop requested...', 'warn');
+  });
+
+  // ---------- Main Pipeline Runner ----------
+  elRun.addEventListener('click', async () =&gt; {
+    if (state.running) return;
+    if (!state.files.length) {
+      log('Add at least one input file first.', 'warn');
+      return;
+    }
+
+    const tool = TOOLS[state.toolIndex];
+    state.running = true;
+    state.stopRequested = false;
+    elRun.disabled = true;
+    elStop.disabled = false;
+    elTool.disabled = true;
+    setProgress(5);
+
+    try {
+      for (let i = 0; i &lt; state.files.length; i++) {
+        if (state.stopRequested) break;
+        const file = state.files[i];
+        log(`Processing (${i + 1}/${state.files.length}): ${file.name}`, 'info');
+        setProgress(Math.round(((i + 0.2) / state.files.length) * 100));
+
+        if (tool.id === 'fillable') {
+          // Fillable Forms: bypass Verdex completely
+          const res = await convertToFillablePdf(file, log);
+          triggerDownload(res.blob, res.filename);
+        } else {
+          // Standard Docs: extract source -&gt; Step 1 Verdex (Writara) -&gt; Step 2 DOCX + report.json
+          const buf = await file.arrayBuffer();
+          const sourceSha = await sha256Hex(buf);
+          const ext = fileExt(file.name);
+          const extracted = ext === '.pdf' ? (await extractPdfText(buf)).text : await extractDocxText(buf);
+
+          let workingText = extracted;
+          let usedVerdex = false;
+          if (state.useVerdex &amp;&amp; isQuickSuiteHost()) {
+            workingText = await sendToVerdexAndCapture(file, tool, extracted, log);
+            usedVerdex = true;
+          } else if (state.useVerdex &amp;&amp; !isQuickSuiteHost()) {
+            log('Not on QuickSuite — running direct client-side conversion without Verdex.', 'warn');
+          }
+
+          const parsed = parseStructuredContent(workingText, tool, fileStem(file.name));
+          const docxBlob = await buildDocxBlob(parsed, tool);
+          const names = resolveOutputNames(tool, file, parsed);
+
+          const report = {
+            tool: tool.id,
+            version: VERSION,
+            source: file.name,
+            source_sha256: sourceSha,
+            output: names.docx,
+            verdex_writara_used: usedVerdex,
+            sections_generated: parsed.sections.length,
+            status: 'generated_requires_review',
+            generated_at: new Date().toISOString()
+          };
+
+          triggerDownload(docxBlob, names.docx);
+          await sleep(250);
+          triggerDownload(new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' }), names.report);
+          log(`Downloaded &quot;${names.docx}&quot; + &quot;${names.report}&quot;.`, 'ok');
+        }
+
+        setProgress(Math.round(((i + 1) / state.files.length) * 100));
+      }
+      log(state.stopRequested ? 'Run stopped.' : 'All queued files completed!', state.stopRequested ? 'warn' : 'ok');
+    } catch (err) {
+      log(`Error: ${err.message}`, 'err');
+    } finally {
+      state.running = false;
+      elRun.disabled = false;
+      elStop.disabled = true;
+      elTool.disabled = false;
+    }
+  });
+
+  window.__fillSuite = { VERSION, state, TOOLS };
+  refreshToolUI();
+  renderFileList();
+  log(`FILL v${VERSION} ready. Select a tool and drop files to begin.`, 'ok');
+})();
+</textarea>
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      setTimeout(() => { if (t.textContent === msg) t.textContent = ''; }, 2500);
+    }
+    async function copyFrom(id, label) {
+      const val = document.getElementById(id).value;
+      try { await navigator.clipboard.writeText(val); } catch (e) {
+        const ta = document.createElement('textarea'); ta.value = val;
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+      }
+      showToast('Copied ' + label + '!');
+    }
+    document.getElementById('copy-bm').addEventListener('click', () => copyFrom('raw-bm', 'Auto-Update Bookmarklet'));
+    document.getElementById('copy-off').addEventListener('click', () => copyFrom('raw-off', 'Offline Bookmarklet'));
+    document.getElementById('copy-js').addEventListener('click', () => copyFrom('raw-js', 'DevTools Console Script'));
+  </script>
+</body>
+</html>
