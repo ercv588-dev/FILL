@@ -16,7 +16,7 @@
 (function () {
   'use strict';
 
-  const VERSION = '1.0.6';
+  const VERSION = '1.0.7';
   const LIVE_HOST = 'https://ercv588-dev.github.io/FILL';
   const LIVE_SCRIPT_URL = `${LIVE_HOST}/fill.js`;
   const LIVE_VERSION_URL = `${LIVE_HOST}/version.json`;
